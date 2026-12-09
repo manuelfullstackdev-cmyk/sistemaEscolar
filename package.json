@@ -1,6 +1,6 @@
 {
   "name": "aula-control",
-  "version": "1.12.1",
+  "version": "1.12.2",
   "private": true,
   "description": "Aula Control — control escolar K-12 multi-escuela con Bootstrap 5 y TypeScript",
   "scripts": {

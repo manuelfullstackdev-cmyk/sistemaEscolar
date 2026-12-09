@@ -2,6 +2,16 @@
 
 Todas las versiones relevantes de Aula Control.
 
+## [1.12.2] — 2026-12-09
+
+### Corregido
+
+- GitHub Pages ejecutaba Jekyll sobre el repo y fallaba al interpretar los
+  ejemplos `{{campo}}` de AGENTS.md como Liquid (`date` sin formato). Se añadió
+  `.nojekyll` para servir los archivos tal cual.
+- El navegador pedía `/favicon.ico` y dejaba un 404 en consola; ahora hay
+  `assets/favicon.svg` enlazado desde `index.html`.
+
 ## [1.12.1] — 2026-12-09
 
 ### Corregido
