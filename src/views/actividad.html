@@ -1,0 +1,23 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+
+  <div class="ac-toolbar">
+    <div class="ac-filters">
+      <div class="ac-filter-field">
+        <label class="form-label" for="act-escuela">Escuela</label>
+        <select class="form-select" id="act-escuela">
+          <option value="Todas"{{#if escuelaTodas}} selected{{/if}}>Todas las escuelas</option>
+          {{#each escuelas}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{etiqueta}}</option>{{/each}}
+        </select>
+      </div>
+      <div class="ac-filter-field">
+        <label class="form-label" for="act-tipo">Tipo de evento</label>
+        <select class="form-select" id="act-tipo">
+          {{#each tipos}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{etiqueta}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="act-table"></div>
+</div>

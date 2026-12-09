@@ -1,0 +1,31 @@
+{
+  "name": "aula-control",
+  "version": "1.12.1",
+  "private": true,
+  "description": "Aula Control — control escolar K-12 multi-escuela con Bootstrap 5 y TypeScript",
+  "scripts": {
+    "templates": "node build/templates.mjs",
+    "templates:check": "node build/templates.mjs --check",
+    "build": "npm run templates && tsc -p tsconfig.json",
+    "dist": "npm run build && node build/dist.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "arch": "node scripts/architecture-check.mjs",
+    "test": "node tests/store.test.mjs && node tests/rbac.test.mjs && node tests/templates.test.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "verify": "npm run typecheck && npm run build && npm test && npm run arch"
+  },
+  "keywords": [
+    "control-escolar",
+    "bootstrap",
+    "typescript",
+    "k12",
+    "crm"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

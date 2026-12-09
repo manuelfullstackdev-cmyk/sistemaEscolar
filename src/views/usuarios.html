@@ -1,0 +1,21 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl-3">{{{this}}}</div>
+    {{/each}}
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-7"><div class="card"><div class="card-body">
+      <div class="ac-card-head"><div><h2 class="ac-panel-title">Equipo con acceso</h2><p class="ac-helper">Altas, bajas y cambios de rol.</p></div></div>
+      {{{tabla}}}
+    </div></div></div>
+    <div class="col-12 col-xl-5"><div class="card"><div class="card-body">
+      <div class="ac-card-head"><div><h2 class="ac-panel-title">Qué puede hacer cada rol</h2></div></div>
+      <div class="ac-feed">
+        {{#each roles}}<div class="ac-feed-item"><span class="ac-feed-icon">{{{icono}}}</span><div><p class="ac-feed-text"><strong>{{nombre}}</strong><br>{{descripcion}}</p></div></div>{{/each}}
+      </div>
+      <p class="form-text mt-2">Este prototipo no implementa autenticación real: el selector “Vista como” simula el perfil para probar permisos.</p>
+    </div></div></div>
+  </div>
+</div>

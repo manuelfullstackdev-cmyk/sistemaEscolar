@@ -1,0 +1,15 @@
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle ac-table">
+    <thead><tr><th scope="col">Alumno</th><th scope="col">Asistencia</th><th scope="col">Promedio</th><th scope="col">Motivo</th><th scope="col"></th></tr></thead>
+    <tbody>{{#each filas}}
+      <tr data-alumno="{{id}}">
+        <td><span class="ac-cell-main">{{nombre}}</span><span class="ac-cell-sub">{{grupo}}</span></td>
+        <td>{{{asistencia}}}</td>
+        <td><span class="ac-mono">{{promedio}}</span></td>
+        <td>{{{motivoBadge}}}</td>
+        <td><a class="btn btn-ghost btn-sm" href="{{urlAlumnos}}">Ver</a></td>
+      </tr>{{/each}}
+    </tbody>
+  </table>
+</div>
+{{#if hayMas}}<p class="ac-helper mt-2">{{restantes}} alumnos más en alerta. <a href="{{urlAlumnos}}">Ver padrón completo</a>.</p>{{/if}}

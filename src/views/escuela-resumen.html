@@ -1,0 +1,51 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+  {{{alertaEstado}}}
+
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl">{{{this}}}</div>
+    {{/each}}
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-8"><div class="card"><div class="card-body">
+      <div class="ac-card-head">
+        <div><h2 class="ac-panel-title">Tendencia de asistencia</h2><p class="ac-helper">Porcentaje de presentismo de las últimas 8 semanas.</p></div>
+        {{{badgeMeta}}}
+      </div>
+      <div class="ac-chart">{{{grafica}}}</div>
+    </div></div></div>
+    <div class="col-12 col-xl-4"><div class="d-flex flex-column gap-3 h-100">
+      <div class="card"><div class="card-body">
+        <div class="ac-card-head"><div><h2 class="ac-panel-title">Alumnos por grupo</h2><p class="ac-helper">Matrícula activa.</p></div></div>
+        {{{barras}}}
+      </div></div>
+      {{#if aplicaColegiatura}}
+      <div class="card"><div class="card-body">
+        <div class="ac-card-head"><div><h2 class="ac-panel-title">Cobranza del ciclo</h2><p class="ac-helper">Colegiaturas emitidas y saldo pendiente.</p></div></div>
+        <div class="row g-2 mb-2">
+          <div class="col-6">{{{kpiCobrado}}}</div>
+          <div class="col-6">{{{kpiPorCobrar}}}</div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-1"><span class="small">Tasa de cobranza</span><span class="ac-mono small">{{tasaCobranza}}%</span></div>
+        <div class="progress ac-meter w-100" style="height:6px"><div class="progress-bar" style="width:{{tasaCobranza}}%"></div></div>
+        <a class="btn btn-ghost btn-sm mt-2 px-0" href="{{urlFinanzas}}">Ir a finanzas {{{iconoFlecha}}}</a>
+      </div></div>
+      {{/if}}
+    </div></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-8"><div class="card"><div class="card-body">
+      <div class="ac-card-head">
+        <div><h2 class="ac-panel-title">Alertas tempranas</h2><p class="ac-helper">Criterio: asistencia &lt; 86% o promedio &lt; 7.0.</p></div>
+        <a class="btn btn-ghost btn-sm" href="{{urlAlumnos}}">Ver alumnos {{{iconoFlecha}}}</a>
+      </div>
+      {{{alertas}}}
+    </div></div></div>
+    <div class="col-12 col-xl-4"><div class="card h-100"><div class="card-body">
+      <div class="ac-card-head"><div><h2 class="ac-panel-title">Actividad reciente</h2><p class="ac-helper">Últimos movimientos registrados.</p></div></div>
+      {{{actividad}}}
+    </div></div></div>
+  </div>
+</div>

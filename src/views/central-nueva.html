@@ -1,0 +1,22 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+  <div class="row g-3">
+    <div class="col-12 col-xl-8"><div class="card"><div class="card-body" id="alta-card"></div></div></div>
+    <div class="col-12 col-xl-4">
+      <div class="d-flex flex-column gap-3">
+        <div class="card"><div class="card-body">
+          <div class="ac-card-head"><div><h2 class="ac-panel-title">Qué incluye el alta</h2></div></div>
+          <div class="ac-feed">
+            {{#each pasos}}<div class="ac-feed-item"><span class="ac-feed-icon">{{{icono}}}</span><div><p class="ac-feed-text"><strong>{{titulo}}</strong><br>{{texto}}</p></div></div>{{/each}}
+          </div>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <div class="ac-card-head"><div><h2 class="ac-panel-title">Antes de comenzar</h2></div></div>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            {{#each pendientes}}<li class="d-flex gap-2">{{{icono}}}<span class="small">{{texto}}</span></li>{{/each}}
+          </ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>

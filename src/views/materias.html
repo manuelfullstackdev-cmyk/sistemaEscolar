@@ -1,0 +1,31 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl-3">{{{this}}}</div>
+    {{/each}}
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-8">
+      <div class="ac-toolbar">
+        <div class="ac-filters">
+          <div class="ac-search">{{{iconoBuscar}}}<input type="search" class="form-control" id="mat-q" placeholder="Buscar por clave, materia o área…" value="{{q}}" aria-label="Buscar materia"></div>
+          <div class="ac-filter-field">
+            <label class="form-label" for="mat-nivel">Nivel</label>
+            <select class="form-select" id="mat-nivel">
+              <option value="Todos"{{#if nivelTodos}} selected{{/if}}>Todos los niveles</option>
+              {{#each niveles}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{valor}}</option>{{/each}}
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="mat-table"></div>
+    </div>
+    <div class="col-12 col-xl-4">
+      <div class="card"><div class="card-body">
+        <div class="ac-card-head"><div><h2 class="ac-panel-title">Carga por área</h2><p class="ac-helper">Horas semanales acumuladas por campo formativo.</p></div></div>
+        {{{barras}}}
+      </div></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="ac-public-body">
+  <div class="ac-public-copy">
+    <span class="ac-eyebrow">Alta de escuela · Ciclo {{ciclo}}</span>
+    <h1 class="ac-page-title">Tu escuela, <strong>en control</strong> desde el primer día.</h1>
+    <p>Un solo panel para alumnos, docentes, materias, asistencia, calificaciones, colegiaturas y comunicación con las familias. Sin instalar nada.</p>
+    <ul class="ac-public-list">
+      {{#each beneficios}}<li>{{{icono}}}<span>{{{texto}}}</span></li>{{/each}}
+    </ul>
+    <div class="ac-public-stats">
+      <div class="ac-public-stat"><strong>{{escuelas}}</strong><span>Escuelas en la red</span></div>
+      <div class="ac-public-stat"><strong>{{alumnos}}</strong><span>Alumnos activos</span></div>
+      <div class="ac-public-stat"><strong>0</strong><span>Papel requerido</span></div>
+    </div>
+  </div>
+  <div class="ac-public-card" id="alta-card"></div>
+</div>

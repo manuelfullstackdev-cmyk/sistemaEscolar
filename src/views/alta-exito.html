@@ -1,0 +1,25 @@
+<div class="ac-success">
+  <div class="ac-success-icon">{{{iconoCheck}}}</div>
+  <span class="ac-eyebrow">{{etiqueta}}</span>
+  <h2 class="ac-section-title mt-1 mb-2"><strong>{{nombre}}</strong></h2>
+  <p class="ac-helper">{{mensaje}}</p>
+  <p class="ac-mono fs-5 mb-3" style="color:var(--ac-blue)">{{folio}}</p>
+  <dl class="ac-dl">
+    <div><dt>CCT</dt><dd class="ac-mono">{{cct}}</dd></div>
+    <div><dt>Modalidad</dt><dd>{{modalidad}}</dd></div>
+    <div><dt>Niveles</dt><dd>{{niveles}}</dd></div>
+    <div><dt>Plan</dt><dd>{{plan}}</dd></div>
+    <div><dt>Director(a)</dt><dd>{{director}}</dd></div>
+    <div><dt>Contacto</dt><dd>{{telefono}}</dd></div>
+  </dl>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    {{#if esPublico}}
+    <a class="btn btn-primary" href="#/central">Volver al panel</a>
+    <button type="button" class="btn btn-outline-secondary" id="alta-otra">Registrar otra escuela</button>
+    {{else}}
+    <button type="button" class="btn btn-primary" id="alta-activar">{{{iconoCheckSm}}}Activar ahora</button>
+    <a class="btn btn-outline-secondary" href="{{urlPanel}}">Abrir panel</a>
+    <a class="btn btn-ghost" href="#/central/escuelas">Ver escuelas</a>
+    {{/if}}
+  </div>
+</div>

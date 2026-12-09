@@ -1,0 +1,130 @@
+{
+  "storage": {
+    "ok": true,
+    "keys": 1,
+    "value": "present"
+  },
+  "centralTitle": "Centro de control escolar",
+  "kpis": [
+    "Escuelas activas34 en la red1 pendientes",
+    "Alumnos activos228Matrícula de la redCiclo 2026-2027",
+    "Docentes15Plantilla activa4 escuelas",
+    "Ingreso mensual estimado$642,200Colegiaturas proyectadasMXN",
+    "Ocupación media51%de la capacidad instalada447 lugares",
+    "Alumnos por docente15.2ratio de la red15 docentes",
+    "Colegiatura media$2,817ingreso mensual por alumnoMXN"
+  ],
+  "schoolDashboard": {
+    "title": "Colegio Alfa CentenarioPanel operativo · Privada · Turno Matutino",
+    "h1": 1,
+    "cards": 12,
+    "width": 1440,
+    "viewport": 1440
+  },
+  "views": {
+    "alumnos": {
+      "title": "Padrón de alumnos",
+      "h1": 1,
+      "cards": 0,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "profesores": {
+      "title": "Plantilla docente",
+      "h1": 1,
+      "cards": 4,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "materias": {
+      "title": "Mapa curricular",
+      "h1": 1,
+      "cards": 5,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "grupos": {
+      "title": "Grupos y organización escolar",
+      "h1": 1,
+      "cards": 10,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "asistencia": {
+      "title": "Pase de lista",
+      "h1": 1,
+      "cards": 6,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "calificaciones": {
+      "title": "Captura de calificaciones",
+      "h1": 1,
+      "cards": 7,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "finanzas": {
+      "title": "Finanzas escolares",
+      "h1": 1,
+      "cards": 4,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "comunicados": {
+      "title": "Comunicación con familias",
+      "h1": 1,
+      "cards": 6,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "usuarios": {
+      "title": "Usuarios y roles",
+      "h1": 1,
+      "cards": 6,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "configuracion": {
+      "title": "Configuración de la escuela",
+      "h1": 1,
+      "cards": 3,
+      "width": 1440,
+      "viewport": 1440
+    }
+  },
+  "drawer": {
+    "title": "Expediente del alumno",
+    "width": 760,
+    "backdrop": 1,
+    "tabs": [
+      "Resumen",
+      "Familia y emergencia",
+      "Académico",
+      "Finanzas"
+    ],
+    "body": "\n  SA\n  \n    Sebastián Aguilar Gutiérrez\n    ALF26-0004 · Preescolar 3° A\n    ActivoPreescolarAlergia: Mariscos\n  \n\n\n  Resumen\n  Familia y emergencia\n  Académic"
+  },
+  "altaPublica": {
+    "title": "Tu escuela, en control desde el primer día.",
+    "form": true,
+    "width": 1440,
+    "viewport": 1440
+  },
+  "mobileCentral": {
+    "width": 390,
+    "viewport": 390,
+    "overflow": false
+  },
+  "mobileAlumnos": {
+    "width": 390,
+    "viewport": 390,
+    "overflow": false
+  },
+  "tablet": {
+    "width": 768,
+    "viewport": 768
+  },
+  "errors": [],
+  "consoleErrors": []
+}

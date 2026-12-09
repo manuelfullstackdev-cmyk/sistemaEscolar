@@ -1,0 +1,15 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl-3">{{{this}}}</div>
+    {{/each}}
+  </div>
+
+  <ul class="nav nav-tabs ac-tabs" role="tablist">
+    <li class="nav-item"><button type="button" class="nav-link{{#if tabColegiaturas}} active{{/if}}" data-fin-tab="colegiaturas">{{{iconoWallet}}}Colegiaturas</button></li>
+    <li class="nav-item"><button type="button" class="nav-link{{#if tabInscripciones}} active{{/if}}" data-fin-tab="inscripciones">{{{iconoFile}}}Inscripciones</button></li>
+  </ul>
+
+  <div id="fin-panel"></div>
+</div>

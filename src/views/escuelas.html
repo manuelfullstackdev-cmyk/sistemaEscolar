@@ -1,0 +1,29 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+
+  <div class="ac-toolbar">
+    <div class="ac-filters">
+      <div class="ac-search">{{{iconoBuscar}}}<input type="search" class="form-control" id="esc-q" placeholder="Buscar por nombre, CCT o director…" value="{{q}}" aria-label="Buscar escuela"></div>
+      <div class="ac-filter-field">
+        <label class="form-label" for="esc-estado">Estatus</label>
+        <select class="form-select" id="esc-estado">
+          {{#each estados}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{valor}}</option>{{/each}}
+        </select>
+      </div>
+      <div class="ac-filter-field">
+        <label class="form-label" for="esc-modalidad">Modalidad</label>
+        <select class="form-select" id="esc-modalidad">
+          {{#each modalidades}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{valor}}</option>{{/each}}
+        </select>
+      </div>
+      <div class="ac-filter-field">
+        <label class="form-label" for="esc-plan">Plan</label>
+        <select class="form-select" id="esc-plan">
+          {{#each planes}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{valor}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="esc-table"></div>
+</div>

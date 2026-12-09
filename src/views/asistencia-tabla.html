@@ -1,0 +1,16 @@
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle ac-table">
+    <thead><tr><th scope="col">Alumno</th><th scope="col">Asistencia</th></tr></thead>
+    <tbody>{{#each filas}}
+      <tr>
+        <td><span class="ac-cell-main">{{nombre}}</span><span class="ac-cell-sub ac-mono">{{matricula}}</span></td>
+        <td><div class="ac-att">
+          <label class="ac-att--p"><input type="radio" name="att-{{id}}" value="Presente"{{#if presente}} checked{{/if}}><span>Presente</span></label>
+          <label class="ac-att--r"><input type="radio" name="att-{{id}}" value="Retardo"{{#if retardo}} checked{{/if}}><span>Retardo</span></label>
+          <label class="ac-att--a"><input type="radio" name="att-{{id}}" value="Ausente"{{#if ausente}} checked{{/if}}><span>Ausente</span></label>
+          <label class="ac-att--j"><input type="radio" name="att-{{id}}" value="Justificado"{{#if justificado}} checked{{/if}}><span>Justificado</span></label>
+        </div></td>
+      </tr>{{/each}}
+    </tbody>
+  </table>
+</div>

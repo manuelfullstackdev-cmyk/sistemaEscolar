@@ -1,0 +1,18 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl-3">{{{this}}}</div>
+    {{/each}}
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-7"><div class="card"><div class="card-body">
+      <div class="ac-card-head"><div><h2 class="ac-panel-title">Historial de comunicados</h2><p class="ac-helper">Toca un comunicado para ver su contenido y métricas.</p></div></div>
+      {{{tabla}}}
+    </div></div></div>
+    <div class="col-12 col-xl-5"><div class="card"><div class="card-body">
+      <div class="ac-card-head"><div><h2 class="ac-panel-title">Nuevo comunicado</h2><p class="ac-helper">Se registra con métricas estimadas de entrega.</p></div></div>
+      {{{formulario}}}
+    </div></div></div>
+  </div>
+</div>

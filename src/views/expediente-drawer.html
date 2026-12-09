@@ -1,0 +1,13 @@
+<div class="ac-identity">
+  <span class="ac-avatar ac-avatar--lg" aria-hidden="true">{{iniciales}}</span>
+  <div class="min-w-0">
+    <h2>{{nombre}}</h2>
+    <div class="ac-cell-sub ac-mono">{{matricula}} · {{grupo}}</div>
+    <div class="ac-badges">{{{badgeEstatus}}}{{{badgeNivel}}}{{{badgeBeca}}}{{{badgeAlergia}}}</div>
+  </div>
+</div>
+<ul class="nav nav-tabs ac-tabs" role="tablist" aria-label="Secciones del expediente">
+  {{#each tabs}}<li class="nav-item" role="presentation"><button type="button" class="nav-link{{#if activo}} active{{/if}}" data-tab="{{id}}" role="tab" aria-selected="{{#if activo}}true{{else}}false{{/if}}">{{label}}</button></li>
+  {{/each}}
+</ul>
+<div class="pt-3" id="alumno-tab" role="tabpanel">{{{contenido}}}</div>

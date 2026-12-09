@@ -1,0 +1,17 @@
+<div class="row g-2 mb-3">
+  <div class="col-6">{{{kpiAsistencia}}}</div>
+  <div class="col-6">{{{kpiPromedio}}}</div>
+  <div class="col-6">{{{kpiAdeudo}}}</div>
+  <div class="col-6">{{{kpiBeca}}}</div>
+</div>
+{{{alerta}}}
+<dl class="ac-dl mt-3">
+  <div><dt>Nombre completo</dt><dd>{{ficha.nombre}}</dd></div>
+  <div><dt>Matrícula</dt><dd class="ac-mono">{{ficha.matricula}}</dd></div>
+  <div><dt>CURP</dt><dd class="ac-mono">{{ficha.curp}}</dd></div>
+  <div><dt>Nacimiento</dt><dd>{{ficha.nacimiento}} · {{ficha.sexo}}</dd></div>
+  <div><dt>Grupo actual</dt><dd>{{ficha.grupo}}</dd></div>
+  <div><dt>Ingreso</dt><dd>{{ficha.ingreso}}</dd></div>
+  <div><dt>Tutor principal</dt><dd>{{ficha.tutor}}</dd></div>
+  <div><dt>Teléfono</dt><dd class="ac-mono">{{ficha.telefono}}</dd></div>
+</dl>

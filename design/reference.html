@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Panel de CRM y Gestión Educativa</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0043ce;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic containers */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --on-positive-container: #161616;
+      --warning: #8a5a00;
+      --warning-container: #fcf4d6;
+      --on-warning-container: #161616;
+      --error-container: #fff1f1;
+      --on-error-container: #161616;
+      --neutral-container: #e0e0e0;
+
+      /* Focus */
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --caption-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgba(0, 0, 0, 0.1);
+      --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --state-bar-width: 3px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-title strong {
+      font-weight: 600;
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .helper-text {
+      font-size: var(--caption-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Header & Global Controls */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+      align-items: end;
+    }
+
+    .masthead-sub {
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .global-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form Controls (Carbon style) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 88px;
+      padding: var(--space-sm) var(--space-md);
+      resize: vertical;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .input-error {
+      border-bottom: 2px solid var(--error) !important;
+      background-color: var(--error-container) !important;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: var(--caption-size);
+      margin-top: var(--space-xs);
+    }
+
+    /* Buttons (Carbon style: square corners, 44px touch target) */
+    .btn {
+      font-family: inherit;
+      font-size: var(--body-size);
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-danger-ghost {
+      background-color: transparent;
+      color: var(--error);
+      border-color: var(--error);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .btn-danger-ghost:hover {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--caption-size);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      font-size: var(--caption-size);
+      color: var(--on-surface-variant);
+    }
+
+    .delta-pos {
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-weight: 500;
+    }
+
+    .delta-warn {
+      color: var(--warning);
+      font-family: var(--font-label);
+      font-weight: 500;
+    }
+
+    .delta-err {
+      color: var(--error);
+      font-family: var(--font-label);
+      font-weight: 500;
+    }
+
+    /* Tabs (Carbon: plain labels over gray 20 baseline, 2px blue indicator bar) */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: var(--body-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background-color: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+
+    .layer .layer {
+      background-color: var(--surface-container-high);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Asymmetric Grids */
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .row-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Tags (Carbon: only tags use --rounded-full) */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .tag-blue {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tag-green {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .tag-amber {
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .tag-red {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .tag-gray {
+      background-color: var(--neutral-container);
+      color: var(--on-surface);
+    }
+
+    /* Tables (Carbon: zebra striping gray 10, gray 20 header, mono uppercase headers, no vertical lines) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--caption-size);
+    }
+
+    thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    tbody tr.is-selected {
+      background-color: var(--primary-container);
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Funnel Pipeline Stages */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .stage-card {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--state-bar-width) solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stage-card.stage-active {
+      border-left-color: var(--primary);
+    }
+
+    .stage-card.stage-done {
+      border-left-color: var(--positive);
+    }
+
+    /* Expediente 360 List & Detail */
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule);
+    }
+
+    .roster-item {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule);
+      border-left: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      color: var(--on-surface);
+      font-family: inherit;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .roster-item:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .roster-item.is-active {
+      background-color: var(--primary-container);
+      border-left: var(--indicator);
+    }
+
+    .roster-item-name {
+      font-weight: 600;
+      font-size: var(--body-size);
+      display: block;
+    }
+
+    .roster-item-sub {
+      font-size: var(--caption-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    .detail-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-entry {
+      padding: var(--space-sm) 0;
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .timeline-entry:first-child {
+      border-top: 0;
+    }
+
+    /* Notification Strip */
+    .notice-strip {
+      background-color: var(--surface-container);
+      border-left: var(--state-bar-width) solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--caption-size);
+    }
+
+    .notice-strip.is-success {
+      border-left-color: var(--positive);
+    }
+
+    .notice-strip.is-warning {
+      border-left-color: var(--warning);
+    }
+
+    /* Chart Wrappers */
+    .chart-box {
+      position: relative;
+      min-height: 270px;
+      width: 100%;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-size: var(--caption-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border-radius: 0;
+    }
+
+    /* Card Container Query */
+    .cq-panel {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 480px) {
+      .detail-metrics {
+        grid-template-columns: 1fr;
+      }
+      .funnel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Empty state */
+    .empty-state {
+      background-color: var(--surface-container);
+      padding: var(--space-xl);
+      border-left: var(--state-bar-width) solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Footer attribution */
+    .source-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      font-size: var(--caption-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .masthead,
+      .split-7-5,
+      .split-5-7,
+      .split-8-4 {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .funnel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .global-controls,
+      .kpi-grid,
+      .funnel-grid,
+      .detail-metrics {
+        grid-template-columns: 1fr;
+      }
+      .tab-bar {
+        gap: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead & Institutional Filters -->
+    <header class="masthead">
+      <div>
+        <span class="label-mono" id="institution-eyebrow">SISTEMA INTEGRAL DE GESTIÓN ESCOLAR · CRM 360</span>
+        <h1 class="headline">Panel de <strong>CRM y Gestión Educativa</strong></h1>
+        <p class="masthead-sub" id="masthead-subtitle">
+          Supervisión unificada del embudo de admisión, expediente integral de estudiantes y familias, alertas de asistencia y comunicación multicanal.
+        </p>
+      </div>
+
+      <div class="global-controls" aria-label="Filtros globales del centro educativo">
+        <div class="field-group">
+          <label class="field-label" for="select-school-type">Modalidad escolar</label>
+          <select id="select-school-type" onchange="handleSchoolTypeChange(this.value)">
+            <option value="privada">Colegio Privado</option>
+            <option value="publica">Escuela Pública</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="select-cycle">Ciclo lectivo</label>
+          <select id="select-cycle" onchange="handleCycleChange(this.value)">
+            <option value="2026">Ciclo 2026 (Activo)</option>
+            <option value="2025">Ciclo 2025 (Histórico)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="select-level">Nivel educativo</label>
+          <select id="select-level" onchange="handleLevelChange(this.value)">
+            <option value="Todos">Todos los niveles</option>
+            <option value="Inicial">Nivel Inicial</option>
+            <option value="Primaria">Nivel Primaria</option>
+            <option value="Secundaria">Nivel Secundaria</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Utility Bar & Persistence Feedback -->
+    <div class="utility-bar">
+      <div class="notice-strip" id="status-banner" role="status" aria-live="polite">
+        <span id="status-banner-text">Vista sincronizada. Selecciona una pestaña o filtra por nivel para inspeccionar registros.</span>
+      </div>
+      <div class="utility-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportCurrentCsv()">
+          <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+          <span>Exportar padrón CSV</span>
+        </button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-reset" onclick="resetDemoState(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+          <span>Restablecer datos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top-line KPI Summary Strip -->
+    <section aria-label="Indicadores clave del centro educativo">
+      <div class="kpi-grid" id="kpi-strip"></div>
+    </section>
+
+    <!-- Primary Module Navigation -->
+    <nav class="tab-bar" role="tablist" aria-label="Módulos del CRM educativo">
+      <button type="button" role="tab" class="tab-btn is-active" id="tab-admision" aria-selected="true" onclick="switchTab('admision')">
+        <i data-lucide="git-branch" aria-hidden="true" width="16" height="16"></i>
+        <span>Admisión y Matriculación</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-expediente" aria-selected="false" onclick="switchTab('expediente')">
+        <i data-lucide="users" aria-hidden="true" width="16" height="16"></i>
+        <span>Expediente 360</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-academico" aria-selected="false" onclick="switchTab('academico')">
+        <i data-lucide="bar-chart-2" aria-hidden="true" width="16" height="16"></i>
+        <span>Asistencia y Rendimiento</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-comunicacion" aria-selected="false" onclick="switchTab('comunicacion')">
+        <i data-lucide="message-square" aria-hidden="true" width="16" height="16"></i>
+        <span>Comunicación e Inscripciones</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: ADMISIÓN Y MATRICULACIÓN -->
+    <section id="view-admision" class="stack" aria-labelledby="tab-admision">
+      <div class="section-head">
+        <div>
+          <span class="label-mono" id="admision-eyebrow">EMBUDO DE CAPTACIÓN Y VACANTES</span>
+          <h2 class="section-title">Proceso de <strong>Admisión y Matriculación</strong></h2>
+        </div>
+        <p class="helper-text" id="admision-helper">Conversión por etapa, canal de origen y gestión directa de postulantes.</p>
+      </div>
+
+      <!-- Stage Breakdown Cards -->
+      <div class="funnel-grid" id="funnel-stage-cards"></div>
+
+      <div class="split-7-5">
+        <!-- Left: Pipeline Chart + Applicant Table -->
+        <div class="stack">
+          <div class="layer">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title">Embudo por etapa y origen de captación</h3>
+                <span class="label-mono">CANTIDAD DE SOLICITUDES ACTIVAS POR NIVEL</span>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="swatch" style="background: var(--data-1);"></span> Solicitudes actuales</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--data-context);"></span> Meta de cupos</span>
+            </div>
+            <div class="chart-box" style="min-height: 250px;">
+              <canvas id="chart-funnel" aria-label="Gráfico del embudo de admisión"></canvas>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="row-filters">
+              <div class="field-group">
+                <label class="field-label" for="filter-adm-stage">Filtrar por etapa</label>
+                <select id="filter-adm-stage" onchange="renderAdmisionTable()">
+                  <option value="Todas">Todas las etapas</option>
+                  <option value="0">Etapa 1</option>
+                  <option value="1">Etapa 2</option>
+                  <option value="2">Etapa 3</option>
+                  <option value="3">Etapa 4</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-adm-channel">Canal de ingreso</label>
+                <select id="filter-adm-channel" onchange="renderAdmisionTable()">
+                  <option value="Todos">Todos los canales</option>
+                  <option value="Portal Web">Portal Web</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Referido Familiar">Referido Familiar</option>
+                  <option value="Ventanilla / Feria">Ventanilla / Feria</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-adm-search">Buscar postulante</label>
+                <input type="text" id="filter-adm-search" placeholder="Nombre o familia…" oninput="renderAdmisionTable()">
+              </div>
+            </div>
+
+            <div class="table-wrap" id="admision-table-container"></div>
+          </div>
+        </div>
+
+        <!-- Right: Add New Applicant Form & Channel Breakdown -->
+        <div class="stack">
+          <div class="layer">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title">Registrar nueva solicitud</h3>
+                <span class="label-mono">ALTA RÁPIDA EN EL EMBUDO DE ADMISIÓN</span>
+              </div>
+            </div>
+            <form id="form-new-applicant" onsubmit="handleAddApplicant(event)" class="stack">
+              <div class="field-group">
+                <label class="field-label" for="new-app-student">Nombre del aspirante</label>
+                <input type="text" id="new-app-student" placeholder="Ej. Sofía Herrera">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="new-app-family">Tutor / Familia responsable</label>
+                <input type="text" id="new-app-family" placeholder="Ej. Patricia Herrera">
+              </div>
+              <div class="row-filters" style="margin-bottom: 0;">
+                <div class="field-group">
+                  <label class="field-label" for="new-app-level">Nivel</label>
+                  <select id="new-app-level">
+                    <option value="Inicial">Inicial</option>
+                    <option value="Primaria">Primaria</option>
+                    <option value="Secundaria">Secundaria</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="new-app-channel">Canal</label>
+                  <select id="new-app-channel">
+                    <option value="Portal Web">Portal Web</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Referido Familiar">Referido Familiar</option>
+                    <option value="Ventanilla / Feria">Ventanilla / Feria</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="new-app-score">Índice de prioridad / afinidad (0–100)</label>
+                <input type="number" id="new-app-score" min="1" max="100" value="82">
+              </div>
+              <p class="error-msg hidden" id="new-app-error"></p>
+              <div>
+                <button type="submit" class="btn btn-primary">
+                  <i data-lucide="user-plus" aria-hidden="true" width="16" height="16"></i>
+                  <span>Agregar al embudo</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="layer">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title">Rendimiento por canal</h3>
+                <span class="label-mono">CONVERSIÓN A MATRÍCULA CONFIRMADA</span>
+              </div>
+            </div>
+            <div class="chart-box" style="min-height: 220px;">
+              <canvas id="chart-channels" aria-label="Gráfico de canales de captación"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXPEDIENTE 360 (ESTUDIANTES Y FAMILIAS) -->
+    <section id="view-expediente" class="stack hidden" aria-labelledby="tab-expediente">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">SEGUIMIENTO INTEGRAL DE ESTUDIANTES Y NÚCLEO FAMILIAR</span>
+          <h2 class="section-title"><strong>Expediente 360°</strong> de Estudiantes y Familias</h2>
+        </div>
+        <p class="helper-text">Consulta unificada de datos académicos, asistencia, situación de beca o arancel e historial de contacto.</p>
+      </div>
+
+      <div class="split-5-7">
+        <!-- Left Master Directory -->
+        <div class="stack">
+          <div class="row-filters">
+            <div class="field-group">
+              <label class="field-label" for="exp-search">Buscar estudiante o tutor</label>
+              <input type="text" id="exp-search" placeholder="Apellido, nombre o legajo…" oninput="renderExpedienteList()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="exp-risk-filter">Estado de seguimiento</label>
+              <select id="exp-risk-filter" onchange="renderExpedienteList()">
+                <option value="Todos">Todos los estados</option>
+                <option value="Estable">Estable</option>
+                <option value="Atención">Requiere atención</option>
+                <option value="Crítico">Alerta crítica</option>
+              </select>
+            </div>
+          </div>
+          <div class="roster-list" id="expediente-list" role="listbox" aria-label="Lista de estudiantes"></div>
+        </div>
+
+        <!-- Right 360 Detail Panel -->
+        <div class="cq-panel" id="expediente-detail-panel"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ASISTENCIA Y RENDIMIENTO ACADÉMICO -->
+    <section id="view-academico" class="stack hidden" aria-labelledby="tab-academico">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">MONITOREO DIARIO Y ALERTA TEMPRANA</span>
+          <h2 class="section-title">Control de <strong>Asistencia y Rendimiento Académico</strong></h2>
+        </div>
+        <p class="helper-text">Seguimiento semanal de presentismo, promedios por área curricular e intervenciones pedagógicas.</p>
+      </div>
+
+      <div class="split-7-5">
+        <div class="layer">
+          <div class="section-head">
+            <div>
+              <h3 class="panel-title">Tendencia de asistencia semanal por nivel</h3>
+              <span class="label-mono">PORCENTAJE DE PRESENTISMO (%) · ÚLTIMAS 8 SEMANAS</span>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background: var(--data-1);"></span> Primaria</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--data-2);"></span> Secundaria</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--data-3);"></span> Inicial</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--data-context);"></span> Umbral mínimo (85%)</span>
+          </div>
+          <div class="chart-box" style="min-height: 270px;">
+            <canvas id="chart-attendance" aria-label="Gráfico de asistencia semanal"></canvas>
+          </div>
+        </div>
+
+        <div class="layer">
+          <div class="section-head">
+            <div>
+              <h3 class="panel-title">Promedio académico por área</h3>
+              <span class="label-mono">CALIFICACIÓN MEDIA (ESCALA 1–10)</span>
+            </div>
+          </div>
+          <div class="chart-box" style="min-height: 270px;">
+            <canvas id="chart-grades" aria-label="Gráfico de rendimiento por área"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="section-head">
+          <div>
+            <h3 class="panel-title">Estudiantes en alerta temprana y registro de tutoría</h3>
+            <span class="label-mono">CRITERIO: ASISTENCIA &lt; 86% O PROMEDIO &lt; 7.0</span>
+          </div>
+          <div class="field-group" style="min-width: 220px;">
+            <label class="field-label" for="filter-acad-status">Estado de intervención</label>
+            <select id="filter-acad-status" onchange="renderAcademicTable()">
+              <option value="Todos">Todos</option>
+              <option value="Pendiente">Pendiente de contacto</option>
+              <option value="En seguimiento">En seguimiento</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" id="academic-alert-table"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: COMUNICACIÓN E INSCRIPCIONES -->
+    <section id="view-comunicacion" class="stack hidden" aria-labelledby="tab-comunicacion">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">MENSAJERÍA OMNICANAL Y GESTIÓN DE REINSCRIPCIONES</span>
+          <h2 class="section-title">Gestión de <strong>Comunicación e Inscripciones</strong></h2>
+        </div>
+        <p class="helper-text">Envío de circulares por canal, tasas de apertura familiar y confirmación de vacantes o talleres.</p>
+      </div>
+
+      <div class="split-7-5">
+        <div class="stack">
+          <div class="layer">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title">Historial de campañas y circulares enviadas</h3>
+                <span class="label-mono">ALCANCE Y TASA DE LECTURA POR CANAL</span>
+              </div>
+            </div>
+            <div class="table-wrap" id="comm-campaigns-table"></div>
+          </div>
+
+          <div class="layer">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title" id="reinscripcion-title">Control de reinscripciones y talleres</h3>
+                <span class="label-mono">CONFIRMACIÓN DE FAMILIAS PARA EL PRÓXIMO PERÍODO</span>
+              </div>
+            </div>
+            <div class="table-wrap" id="enrollments-table"></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="layer">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title">Emitir nuevo comunicado</h3>
+                <span class="label-mono">ENVÍO SEGMENTADO A FAMILIAS</span>
+              </div>
+            </div>
+            <form id="form-new-comm" onsubmit="handleSendCommunication(event)" class="stack">
+              <div class="field-group">
+                <label class="field-label" for="comm-title">Asunto del comunicado</label>
+                <input type="text" id="comm-title" placeholder="Ej. Recordatorio de reunión de padres">
+              </div>
+              <div class="row-filters" style="margin-bottom: 0;">
+                <div class="field-group">
+                  <label class="field-label" for="comm-channel">Canal principal</label>
+                  <select id="comm-channel">
+                    <option value="WhatsApp Institucional">WhatsApp Institucional</option>
+                    <option value="Email Familiar">Email Familiar</option>
+                    <option value="Portal de Familias">Portal de Familias</option>
+                    <option value="SMS / Llamada">SMS / Llamada</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="comm-segment">Segmento destinatario</label>
+                  <select id="comm-segment">
+                    <option value="Todas las familias">Todas las familias</option>
+                    <option value="Nivel Inicial">Nivel Inicial</option>
+                    <option value="Nivel Primaria">Nivel Primaria</option>
+                    <option value="Nivel Secundaria">Nivel Secundaria</option>
+                    <option value="Postulantes en proceso">Postulantes en proceso</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="comm-body">Mensaje breve</label>
+                <textarea id="comm-body" placeholder="Escribe el aviso o recordatorio para las familias…"></textarea>
+              </div>
+              <p class="error-msg hidden" id="comm-error"></p>
+              <div>
+                <button type="submit" class="btn btn-primary">
+                  <i data-lucide="send" aria-hidden="true" width="16" height="16"></i>
+                  <span>Registrar y enviar comunicado</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="layer">
+            <div class="section-head">
+              <div>
+                <h3 class="panel-title">Efectividad por canal</h3>
+                <span class="label-mono">TASA PROMEDIO DE APERTURA (%)</span>
+              </div>
+            </div>
+            <div class="chart-box" style="min-height: 210px;">
+              <canvas id="chart-comm" aria-label="Gráfico de apertura por canal"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Arquitectura analítica inspirada en prácticas de CRM operativo (embudos por etapa, puntuación de prioridad, historial multicanal y paneles por rol).</span>
+      <span class="mono-num">DATOS DEMOSTRATIVOS · PERSISTENCIA ACTIVA</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Default Institutional Dataset (backticks for all strings, no trailing commas)
+    function createDefaultData() {
+      return {
+        schoolType: `privada`,
+        cycle: `2026`,
+        levelFilter: `Todos`,
+        activeTab: `admision`,
+        selectedStudentId: `EST-101`,
+        applicants: [
+          { id: `ADM-01`, student: `Mateo Villalba`, family: `Laura Villalba`, level: `Primaria`, channel: `WhatsApp`, stage: 3, score: 94, date: `2026-11-18` },
+          { id: `ADM-02`, student: `Valentina Rojas`, family: `Carlos Rojas`, level: `Secundaria`, channel: `Portal Web`, stage: 2, score: 89, date: `2026-11-22` },
+          { id: `ADM-03`, student: `Benjamín Castro`, family: `Elena Castro`, level: `Inicial`, channel: `Referido Familiar`, stage: 3, score: 96, date: `2026-11-24` },
+          { id: `ADM-04`, student: `Lucía Méndez`, family: `Martín Méndez`, level: `Primaria`, channel: `Portal Web`, stage: 1, score: 78, date: `2026-11-27` },
+          { id: `ADM-05`, student: `Tomás Paredes`, family: `Silvia Paredes`, level: `Secundaria`, channel: `Ventanilla / Feria`, stage: 0, score: 71, date: `2026-11-29` },
+          { id: `ADM-06`, student: `Camila Navarro`, family: `Andrea Navarro`, level: `Inicial`, channel: `WhatsApp`, stage: 2, score: 88, date: `2026-12-01` },
+          { id: `ADM-07`, student: `Joaquín Pereyra`, family: `Diego Pereyra`, level: `Primaria`, channel: `Referido Familiar`, stage: 1, score: 84, date: `2026-12-02` },
+          { id: `ADM-08`, student: `Martina Salgado`, family: `Paula Salgado`, level: `Secundaria`, channel: `Portal Web`, stage: 0, score: 68, date: `2026-12-04` },
+          { id: `ADM-09`, student: `Felipe Ibarra`, family: `Gustavo Ibarra`, level: `Primaria`, stage: 3, channel: `WhatsApp`, score: 92, date: `2026-12-05` },
+          { id: `ADM-10`, student: `Emma Domínguez`, family: `Verónica Domínguez`, level: `Inicial`, channel: `Ventanilla / Feria`, stage: 1, score: 80, date: `2026-12-06` }
+        ],
+        students: [
+          {
+            id: `EST-101`,
+            name: `Lucas Fernández`,
+            level: `Primaria`,
+            grade: `5° A`,
+            guardian: `Mariana Gómez`,
+            relation: `Madre`,
+            phone: `+54 11 4520-8812`,
+            email: `mgomez@familia.example.com`,
+            preferredChannel: `WhatsApp`,
+            attendance: 95,
+            average: 8.8,
+            risk: `Estable`,
+            alertStatus: `En seguimiento`,
+            privateStatus: `Cuota al día · Beca mérito 20%`,
+            publicStatus: `Vacante confirmada · Programa libros`,
+            reinscription: `Confirmada`,
+            notes: [
+              { date: `2026-11-28`, channel: `Portal de Familias`, text: `Confirmó participación en feria de ciencias y autorización de salida.` },
+              { date: `2026-10-14`, channel: `Entrevista`, text: `Reunión trimestral positiva; destacado desempeño en Matemática.` }
+            ]
+          },
+          {
+            id: `EST-102`,
+            name: `Camila Benítez`,
+            level: `Secundaria`,
+            grade: `3° B`,
+            guardian: `Roberto Benítez`,
+            relation: `Padre`,
+            phone: `+54 11 5890-3321`,
+            email: `rbenitez@familia.example.com`,
+            preferredChannel: `Email`,
+            attendance: 81,
+            average: 6.3,
+            risk: `Crítico`,
+            alertStatus: `Pendiente`,
+            privateStatus: `1 cuota vencida · Solicita plan de pago`,
+            publicStatus: `Vacante activa · Beca transporte en trámite`,
+            reinscription: `Pendiente`,
+            notes: [
+              { date: `2026-12-03`, channel: `Sistema Académico`, text: `Alerta automática por 4 inasistencias consecutivas en noviembre.` },
+              { date: `2026-11-10`, channel: `Llamada`, text: `Padre informó dificultades de traslado matutino; se ofreció tutoría.` }
+            ]
+          },
+          {
+            id: `EST-103`,
+            name: `Santino Morales`,
+            level: `Inicial`,
+            grade: `Sala 5`,
+            guardian: `Valeria Quiroga`,
+            relation: `Madre`,
+            phone: `+54 11 6120-9045`,
+            email: `vquiroga@familia.example.com`,
+            preferredChannel: `WhatsApp`,
+            attendance: 93,
+            average: 9.1,
+            risk: `Estable`,
+            alertStatus: `En seguimiento`,
+            privateStatus: `Cuota al día · Sin beca`,
+            publicStatus: `Cupo asignado · Comedor escolar activo`,
+            reinscription: `Confirmada`,
+            notes: [
+              { date: `2026-11-20`, channel: `WhatsApp`, text: `Entregó certificado médico anual actualizado.` }
+            ]
+          },
+          {
+            id: `EST-104`,
+            name: `Julieta Acosta`,
+            level: `Secundaria`,
+            grade: `4° A`,
+            guardian: `Fernando Acosta`,
+            relation: `Padre`,
+            phone: `+54 11 4902-1174`,
+            email: `facosta@familia.example.com`,
+            preferredChannel: `Portal`,
+            attendance: 84,
+            average: 6.8,
+            risk: `Atención`,
+            alertStatus: `Pendiente`,
+            privateStatus: `Cuota al día · Beca hermanos 15%`,
+            publicStatus: `Vacante activa · Apoyo escolar vespertino`,
+            reinscription: `En consulta`,
+            notes: [
+              { date: `2026-11-29`, channel: `Docente`, text: `Requiere refuerzo en Física y Lengua antes del cierre de trimestre.` }
+            ]
+          },
+          {
+            id: `EST-105`,
+            name: `Thiago Ramírez`,
+            level: `Primaria`,
+            grade: `6° B`,
+            guardian: `Claudia Sosa`,
+            relation: `Madre`,
+            phone: `+54 11 5310-7764`,
+            email: `csosa@familia.example.com`,
+            preferredChannel: `WhatsApp`,
+            attendance: 97,
+            average: 9.3,
+            risk: `Estable`,
+            alertStatus: `En seguimiento`,
+            privateStatus: `Cuota al día · Beca excelencia 30%`,
+            publicStatus: `Vacante confirmada · Abanderado distrital`,
+            reinscription: `Confirmada`,
+            notes: [
+              { date: `2026-12-01`, channel: `Portal de Familias`, text: `Preinscripción automática a 1° año de Secundaria aprobada.` }
+            ]
+          },
+          {
+            id: `EST-106`,
+            name: `Mía Pellegrini`,
+            level: `Primaria`,
+            grade: `3° A`,
+            guardian: `Esteban Pellegrini`,
+            relation: `Padre`,
+            phone: `+54 11 4412-6520`,
+            email: `epellegrini@familia.example.com`,
+            preferredChannel: `Email`,
+            attendance: 85,
+            average: 7.4,
+            risk: `Atención`,
+            alertStatus: `En seguimiento`,
+            privateStatus: `Cuota al día · Sin beca`,
+            publicStatus: `Vacante confirmada · Documentación completa`,
+            reinscription: `Confirmada`,
+            notes: [
+              { date: `2026-11-18`, channel: `Email`, text: `Se acordó seguimiento de lectura semanal con gabinete psicopedagógico.` }
+            ]
+          },
+          {
+            id: `EST-107`,
+            name: `Dylan Gutiérrez`,
+            level: `Secundaria`,
+            grade: `2° C`,
+            guardian: `Sandra Gutiérrez`,
+            relation: `Tutora`,
+            phone: `+54 11 6789-2011`,
+            email: `sgutierrez@familia.example.com`,
+            preferredChannel: `Llamada`,
+            attendance: 79,
+            average: 6.1,
+            risk: `Crítico`,
+            alertStatus: `Pendiente`,
+            privateStatus: `2 cuotas pendientes · Beca socioeconómica 50%`,
+            publicStatus: `Vacante activa · Beca Progresar + Comedor`,
+            reinscription: `Pendiente`,
+            notes: [
+              { date: `2026-12-04`, channel: `Preceptoría`, text: `Se citó a tutora para plan de recuperación de contenidos e inasistencias.` }
+            ]
+          },
+          {
+            id: `EST-108`,
+            name: `Olivia Vázquez`,
+            level: `Inicial`,
+            grade: `Sala 4`,
+            guardian: `Nicolás Vázquez`,
+            relation: `Padre`,
+            phone: `+54 11 5012-4430`,
+            email: `nvazquez@familia.example.com`,
+            preferredChannel: `WhatsApp`,
+            attendance: 91,
+            average: 8.7,
+            risk: `Estable`,
+            alertStatus: `En seguimiento`,
+            privateStatus: `Cuota al día · Sin beca`,
+            publicStatus: `Cupo confirmado · Jornada extendida`,
+            reinscription: `Confirmada`,
+            notes: [
+              { date: `2026-11-25`, channel: `WhatsApp`, text: `Inscripta en taller de música y plástica.` }
+            ]
+          }
+        ],
+        campaigns: [
+          { id: `COM-01`, title: `Apertura de reinscripciones Ciclo 2027`, channel: `Email Familiar`, segment: `Todas las familias`, sent: 420, openRate: 84, date: `2026-12-02` },
+          { id: `COM-02`, title: `Recordatorio de documentación médica y vacunas`, channel: `WhatsApp Institucional`, segment: `Nivel Inicial`, sent: 118, openRate: 96, date: `2026-11-29` },
+          { id: `COM-03`, title: `Cronograma de mesas de apoyo y tutorías`, channel: `Portal de Familias`, segment: `Nivel Secundaria`, sent: 185, openRate: 79, date: `2026-11-25` },
+          { id: `COM-04`, title: `Invitación a visita guiada y entrevista inicial`, channel: `WhatsApp Institucional`, segment: `Postulantes en proceso`, sent: 64, openRate: 92, date: `2026-11-21` },
+          { id: `COM-05`, title: `Aviso de cierre administrativo y becas`, channel: `SMS / Llamada`, segment: `Nivel Primaria`, sent: 142, openRate: 88, date: `2026-11-15` }
+        ]
+      };
+    }
+
+    let appState = createDefaultData();
+    let chartInstances = {};
+
+    function getStagesForType(type) {
+      if (type === `publica`) {
+        return [`Preinscripción`, `Validación Doc.`, `Cupo Asignado`, `Inscripción Conf.`];
+      }
+      return [`Prospecto`, `Entrevista / Eval.`, `Vacante Ofertada`, `Matriculado`];
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function showBanner(msg, tone) {
+      const banner = document.getElementById(`status-banner`);
+      const text = document.getElementById(`status-banner-text`);
+      if (!banner || !text) return;
+      banner.classList.remove(`is-success`, `is-warning`);
+      if (tone === `success`) banner.classList.add(`is-success`);
+      if (tone === `warning`) banner.classList.add(`is-warning`);
+      text.textContent = msg;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silent fallback in preview environments
+        }
+      }
+    }
+
+    function getFilteredStudents() {
+      return appState.students.filter(function (s) {
+        if (appState.levelFilter !== `Todos` && s.level !== appState.levelFilter) return false;
+        return true;
+      });
+    }
+
+    function getFilteredApplicants() {
+      return appState.applicants.filter(function (a) {
+        if (appState.levelFilter !== `Todos` && a.level !== appState.levelFilter) return false;
+        return true;
+      });
+    }
+
+    // Top-level KPI Rendering
+    function renderKPIs() {
+      const container = document.getElementById(`kpi-strip`);
+      if (!container) return;
+
+      const isPublic = appState.schoolType === `publica`;
+      const cycleMultiplier = appState.cycle === `2025` ? 0.94 : 1;
+      const apps = getFilteredApplicants();
+      const studs = getFilteredStudents();
+
+      const enrolledCount = apps.filter(function (a) { return a.stage === 3; }).length;
+      const convRate = apps.length ? Math.round((enrolledCount / apps.length) * 100) : 0;
+      const avgAttendance = studs.length
+        ? (studs.reduce(function (acc, s) { return acc + s.attendance; }, 0) / studs.length).toFixed(1)
+        : `0.0`;
+      const criticalCount = studs.filter(function (s) { return s.risk !== `Estable`; }).length;
+      const confirmedReins = studs.filter(function (s) { return s.reinscription === `Confirmada`; }).length;
+      const reinsPct = studs.length ? Math.round((confirmedReins / studs.length) * 100) : 0;
+
+      const kpis = [
+        {
+          key: true,
+          label: isPublic ? `SOLICITUDES DE CUPO` : `POSTULACIONES ACTIVAS`,
+          value: `${Math.round((apps.length * 14) * cycleMultiplier)}`,
+          sub: isPublic ? `Cupos confirmados: ${convRate}%` : `Conversión a matrícula: ${convRate}%`,
+          deltaClass: `delta-pos`,
+          deltaText: `+${Math.max(4, Math.round(convRate / 4))}% vs 2025`
+        },
+        {
+          key: false,
+          label: `ASISTENCIA MEDIA SEMANAL`,
+          value: `${avgAttendance}%`,
+          sub: `Umbral institucional: 85.0%`,
+          deltaClass: parseFloat(avgAttendance) >= 88 ? `delta-pos` : `delta-warn`,
+          deltaText: `${studs.length} alumnos filtrados`
+        },
+        {
+          key: false,
+          label: isPublic ? `ALERTAS DE PERMANENCIA` : `ALERTAS TEMPRANAS`,
+          value: `${criticalCount}`,
+          sub: `Asistencia <86% o promedio <7.0`,
+          deltaClass: criticalCount > 2 ? `delta-err` : `delta-warn`,
+          deltaText: criticalCount > 0 ? `Requiere tutoría` : `Sin alertas`
+        },
+        {
+          key: false,
+          label: isPublic ? `REINSCRIPCIÓN Y BECAS` : `RENOVACIÓN DE MATRÍCULA`,
+          value: `${reinsPct}%`,
+          sub: isPublic ? `${confirmedReins} de ${studs.length} confirmados` : `${confirmedReins} de ${studs.length} renovaron`,
+          deltaClass: `delta-pos`,
+          deltaText: isPublic ? `Cobertura estatal activa` : `Meta ciclo: 90%`
+        }
+      ];
+
+      container.innerHTML = kpis.map(function (k) {
+        return `
+          <div class="kpi-tile ${k.key ? `key-tile` : ``}">
+            <span class="label-mono">${k.label}</span>
+            <div class="kpi-value">${k.value}</div>
+            <div class="kpi-meta">
+              <span>${k.sub}</span>
+              <span class="${k.deltaClass}">${k.deltaText}</span>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // Global Control Handlers (hoisted function declarations)
+    function handleSchoolTypeChange(val) {
+      appState.schoolType = val;
+      updateContextualText();
+      renderAll();
+      persistState();
+      showBanner(`Modalidad actualizada a ${val === `publica` ? `Escuela Pública` : `Colegio Privado`}.`, `success`);
+    }
+
+    function handleCycleChange(val) {
+      appState.cycle = val;
+      renderAll();
+      persistState();
+      showBanner(`Visualizando registros del Ciclo Lectivo ${val}.`, `success`);
+    }
+
+    function handleLevelChange(val) {
+      appState.levelFilter = val;
+      const filtered = getFilteredStudents();
+      if (filtered.length > 0 && !filtered.some(function (s) { return s.id === appState.selectedStudentId; })) {
+        appState.selectedStudentId = filtered[0].id;
+      }
+      renderAll();
+      persistState();
+      showBanner(`Filtro de nivel aplicado: ${val}.`, `success`);
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const tabs = [`admision`, `expediente`, `academico`, `comunicacion`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`tab-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, t === tabId);
+          btn.setAttribute(`aria-selected`, t === tabId ? `true` : `false`);
+        }
+        if (view) {
+          view.classList.toggle(`hidden`, t !== tabId);
+        }
+      });
+      renderCurrentCharts();
+      persistState();
+    }
+
+    function updateContextualText() {
+      const isPublic = appState.schoolType === `publica`;
+      const eyebrow = document.getElementById(`institution-eyebrow`);
+      const admEyebrow = document.getElementById(`admision-eyebrow`);
+      const admHelper = document.getElementById(`admision-helper`);
+      const reinTitle = document.getElementById(`reinscripcion-title`);
+      const stageSelect = document.getElementById(`filter-adm-stage`);
+
+      if (eyebrow) {
+        eyebrow.textContent = isPublic
+          ? `GESTIÓN ESCOLAR PÚBLICA · DISTRITO Y PERMANENCIA`
+          : `COLEGIO PRIVADO · CRM DE MATRÍCULA Y FAMILIAS`;
+      }
+      if (admEyebrow) {
+        admEyebrow.textContent = isPublic
+          ? `ASIGNACIÓN DE CUPOS Y PREINSCRIPCIÓN`
+          : `EMBUDO DE CAPTACIÓN Y MATRÍCULA`;
+      }
+      if (admHelper) {
+        admHelper.textContent = isPublic
+          ? `Control de preinscripciones, validación documental y vacantes asignadas por distrito.`
+          : `Conversión por etapa, canal de origen, índice de afinidad y matriculación directa.`;
+      }
+      if (reinTitle) {
+        reinTitle.textContent = isPublic
+          ? `Confirmación de vacantes y programas de apoyo`
+          : `Control de reinscripciones y aranceles`;
+      }
+      if (stageSelect) {
+        const stages = getStagesForType(appState.schoolType);
+        const cur = stageSelect.value;
+        stageSelect.innerHTML = `<option value="Todas">Todas las etapas</option>` +
+          stages.map(function (st, idx) {
+            return `<option value="${idx}">${st}</option>`;
+          }).join(``);
+        stageSelect.value = cur;
+      }
+    }
+
+    // VIEW 1: Admisión y Matriculación
+    function renderFunnelCards() {
+      const container = document.getElementById(`funnel-stage-cards`);
+      if (!container) return;
+      const stages = getStagesForType(appState.schoolType);
+      const apps = getFilteredApplicants();
+
+      container.innerHTML = stages.map(function (st, idx) {
+        const count = apps.filter(function (a) { return a.stage === idx; }).length;
+        const pct = apps.length ? Math.round((count / apps.length) * 100) : 0;
+        const cls = idx === 3 ? `stage-done` : (idx === 2 ? `stage-active` : ``);
+        return `
+          <div class="stage-card ${cls}">
+            <span class="label-mono">ETAPA ${idx + 1} · ${st}</span>
+            <div class="kpi-value" style="font-size: 1.6rem;">${count} <span class="helper-text">(${pct}%)</span></div>
+            <span class="helper-text">${idx === 3 ? `Vacante asegurada` : `En gestión activa`}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderAdmisionTable() {
+      const container = document.getElementById(`admision-table-container`);
+      if (!container) return;
+
+      const stageFilterEl = document.getElementById(`filter-adm-stage`);
+      const channelFilterEl = document.getElementById(`filter-adm-channel`);
+      const searchEl = document.getElementById(`filter-adm-search`);
+
+      const stageVal = stageFilterEl ? stageFilterEl.value : `Todas`;
+      const channelVal = channelFilterEl ? channelFilterEl.value : `Todos`;
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+      const stages = getStagesForType(appState.schoolType);
+      const filtered = getFilteredApplicants().filter(function (a) {
+        if (stageVal !== `Todas` && String(a.stage) !== stageVal) return false;
+        if (channelVal !== `Todos` && a.channel !== channelVal) return false;
+        if (query && !a.student.toLowerCase().includes(query) && !a.family.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>No hay postulantes que coincidan con los filtros actuales.</strong>
+            <p class="helper-text">Prueba limpiando el buscador o seleccionando todas las etapas para visualizar el embudo completo.</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearAdmisionFilters()">Limpiar filtros</button>
+          </div>
+        `;
+        return;
+      }
+
+      const rows = filtered.map(function (a) {
+        const tagClass = a.stage === 3 ? `tag-green` : (a.stage === 2 ? `tag-blue` : (a.stage === 1 ? `tag-amber` : `tag-gray`));
+        const canAdvance = a.stage < 3;
+        return `
+          <tr>
+            <td>
+              <strong>${a.student}</strong><br>
+              <span class="helper-text">Tutor: ${a.family}</span>
+            </td>
+            <td>${a.level}</td>
+            <td>${a.channel}</td>
+            <td class="num-col">${a.score}</td>
+            <td><span class="tag ${tagClass}">${stages[a.stage]}</span></td>
+            <td>
+              ${canAdvance
+                ? `<button type="button" class="btn btn-ghost btn-sm" onclick="advanceApplicant('${a.id}')">Avanzar etapa</button>`
+                : `<span class="delta-pos">Completado</span>`}
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Aspirante y familia</th>
+              <th>Nivel</th>
+              <th>Canal</th>
+              <th class="num-col">Afinidad</th>
+              <th>Etapa actual</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function clearAdmisionFilters() {
+      const s = document.getElementById(`filter-adm-stage`);
+      const c = document.getElementById(`filter-adm-channel`);
+      const q = document.getElementById(`filter-adm-search`);
+      if (s) s.value = `Todas`;
+      if (c) c.value = `Todos`;
+      if (q) q.value = ``;
+      renderAdmisionTable();
+    }
+
+    function advanceApplicant(id) {
+      const idx = appState.applicants.findIndex(function (a) { return a.id === id; });
+      if (idx === -1) return;
+      if (appState.applicants[idx].stage < 3) {
+        appState.applicants[idx].stage += 1;
+        const stageName = getStagesForType(appState.schoolType)[appState.applicants[idx].stage];
+        renderAll();
+        persistState();
+        showBanner(`${appState.applicants[idx].student} avanzó a "${stageName}".`, `success`);
+      }
+    }
+
+    function handleAddApplicant(event) {
+      event.preventDefault();
+      const stuEl = document.getElementById(`new-app-student`);
+      const famEl = document.getElementById(`new-app-family`);
+      const lvlEl = document.getElementById(`new-app-level`);
+      const chnEl = document.getElementById(`new-app-channel`);
+      const scrEl = document.getElementById(`new-app-score`);
+      const errEl = document.getElementById(`new-app-error`);
+
+      if (!stuEl || !famEl || !lvlEl || !chnEl || !scrEl || !errEl) return;
+
+      const studentName = stuEl.value.trim();
+      const familyName = famEl.value.trim();
+      const scoreVal = parseInt(scrEl.value, 10);
+
+      stuEl.classList.remove(`input-error`);
+      famEl.classList.remove(`input-error`);
+      errEl.classList.add(`hidden`);
+
+      if (studentName.length < 3 || familyName.length < 3) {
+        if (studentName.length < 3) stuEl.classList.add(`input-error`);
+        if (familyName.length < 3) famEl.classList.add(`input-error`);
+        errEl.textContent = `Ingresa el nombre completo del aspirante y del tutor responsable (mínimo 3 caracteres).`;
+        errEl.classList.remove(`hidden`);
+        return;
+      }
+
+      const newApp = {
+        id: `ADM-${Date.now()}`,
+        student: studentName,
+        family: familyName,
+        level: lvlEl.value,
+        channel: chnEl.value,
+        stage: 0,
+        score: isNaN(scoreVal) ? 75 : Math.min(100, Math.max(1, scoreVal)),
+        date: `2026-12-07`
+      };
+
+      appState.applicants.unshift(newApp);
+      stuEl.value = ``;
+      famEl.value = ``;
+      renderAll();
+      persistState();
+      showBanner(`Solicitud de ${newApp.student} registrada en Etapa 1.`, `success`);
+    }
+
+    // VIEW 2: Expediente 360
+    function renderExpedienteList() {
+      const listEl = document.getElementById(`expediente-list`);
+      if (!listEl) return;
+
+      const searchEl = document.getElementById(`exp-search`);
+      const riskEl = document.getElementById(`exp-risk-filter`);
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const riskVal = riskEl ? riskEl.value : `Todos`;
+
+      const filtered = getFilteredStudents().filter(function (s) {
+        if (riskVal !== `Todos` && s.risk !== riskVal) return false;
+        if (q && !s.name.toLowerCase().includes(q) && !s.guardian.toLowerCase().includes(q) && !s.id.toLowerCase().includes(q)) {
+          return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <strong>Sin coincidencias en el padrón.</strong>
+            <p class="helper-text">Ajusta la búsqueda o el estado de seguimiento para localizar al estudiante.</p>
+          </div>
+        `;
+        renderExpedienteDetail(null);
+        return;
+      }
+
+      if (!filtered.some(function (s) { return s.id === appState.selectedStudentId; })) {
+        appState.selectedStudentId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map(function (s) {
+        const active = s.id === appState.selectedStudentId;
+        const tagClass = s.risk === `Estable` ? `tag-green` : (s.risk === `Atención` ? `tag-amber` : `tag-red`);
+        return `
+          <button type="button" role="option" aria-selected="${active ? `true` : `false`}" class="roster-item ${active ? `is-active` : ``}" onclick="selectStudent('${s.id}')">
+            <div>
+              <span class="roster-item-name">${s.name}</span>
+              <span class="roster-item-sub">${s.id} · ${s.level} (${s.grade}) · Tutor: ${s.guardian}</span>
+            </div>
+            <span class="tag ${tagClass}">${s.risk}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const selected = filtered.find(function (s) { return s.id === appState.selectedStudentId; }) || filtered[0];
+      renderExpedienteDetail(selected);
+    }
+
+    function selectStudent(id) {
+      appState.selectedStudentId = id;
+      renderExpedienteList();
+      persistState();
+    }
+
+    function renderExpedienteDetail(student) {
+      const panel = document.getElementById(`expediente-detail-panel`);
+      if (!panel) return;
+      if (!student) {
+        panel.innerHTML = `
+          <div class="empty-state">
+            <strong>Selecciona un estudiante del listado</strong>
+            <p class="helper-text">Aquí se mostrará el expediente 360° con información familiar, académica y bitácora de contacto.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const isPublic = appState.schoolType === `publica`;
+      const tagClass = student.risk === `Estable` ? `tag-green` : (student.risk === `Atención` ? `tag-amber` : `tag-red`);
+      const adminLine = isPublic ? student.publicStatus : student.privateStatus;
+
+      const notesHtml = student.notes.map(function (n) {
+        return `
+          <div class="timeline-entry">
+            <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+              <span class="label-mono">${n.channel}</span>
+              <span class="label-mono">${n.date}</span>
+            </div>
+            <p style="margin: 0;">${n.text}</p>
+          </div>
+        `;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="layer">
+          <div class="detail-header">
+            <div>
+              <span class="label-mono">LEGAJO ${student.id} · ${student.level.toUpperCase()} (${student.grade})</span>
+              <h3 class="section-title" style="margin-top: var(--space-xs);"><strong>${student.name}</strong></h3>
+            </div>
+            <span class="tag ${tagClass}">Estado: ${student.risk}</span>
+          </div>
+
+          <div class="detail-metrics">
+            <div class="layer">
+              <span class="label-mono">ASISTENCIA</span>
+              <div class="kpi-value" style="font-size: 1.5rem;">${student.attendance}%</div>
+            </div>
+            <div class="layer">
+              <span class="label-mono">PROMEDIO GENERAL</span>
+              <div class="kpi-value" style="font-size: 1.5rem;">${student.average.toFixed(1)}</div>
+            </div>
+            <div class="layer">
+              <span class="label-mono">REINSCRIPCIÓN</span>
+              <div style="font-weight: 600; margin-top: var(--space-xs);">${student.reinscription}</div>
+            </div>
+          </div>
+
+          <div class="stack" style="gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div style="border-top: var(--rule); padding-top: var(--space-sm);">
+              <span class="label-mono">NÚCLEO FAMILIAR Y CONTACTO PREFERENTE</span>
+              <p style="margin: var(--space-xs) 0 0 0;">
+                <strong>${student.guardian}</strong> (${student.relation}) · Canal preferido: <span class="tag tag-blue">${student.preferredChannel}</span>
+              </p>
+              <p class="helper-text mono-num" style="margin-top: var(--space-xs);">
+                Tel: ${student.phone} · Email: ${student.email}
+              </p>
+            </div>
+            <div style="border-top: var(--rule); padding-top: var(--space-sm);">
+              <span class="label-mono">${isPublic ? `SITUACIÓN DE CUPO Y PROGRAMAS` : `SITUACIÓN ADMINISTRATIVA Y BECAS`}</span>
+              <p style="margin: var(--space-xs) 0 0 0;">${adminLine}</p>
+            </div>
+          </div>
+
+          <div style="border-top: var(--rule); padding-top: var(--space-md);">
+            <span class="label-mono" style="margin-bottom: var(--space-sm);">BITÁCORA DE INTERACCIONES CON LA FAMILIA</span>
+            <div class="timeline-list">${notesHtml}</div>
+          </div>
+
+          <form onsubmit="handleAddNote(event, '${student.id}')" class="stack" style="margin-top: var(--space-md); border-top: var(--rule); padding-top: var(--space-md);">
+            <div class="row-filters" style="margin-bottom: 0;">
+              <div class="field-group">
+                <label class="field-label" for="note-channel">Canal del registro</label>
+                <select id="note-channel">
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Llamada">Llamada</option>
+                  <option value="Entrevista">Entrevista</option>
+                  <option value="Email">Email</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="note-text">Nueva observación o acuerdo</label>
+                <input type="text" id="note-text" placeholder="Ej. Se acordó tutoría semanal…">
+              </div>
+            </div>
+            <p class="error-msg hidden" id="note-error"></p>
+            <div>
+              <button type="submit" class="btn btn-primary btn-sm">
+                <i data-lucide="plus" aria-hidden="true" width="16" height="16"></i>
+                <span>Guardar en expediente</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function handleAddNote(event, studentId) {
+      event.preventDefault();
+      const chEl = document.getElementById(`note-channel`);
+      const txtEl = document.getElementById(`note-text`);
+      const errEl = document.getElementById(`note-error`);
+      if (!chEl || !txtEl || !errEl) return;
+
+      const text = txtEl.value.trim();
+      txtEl.classList.remove(`input-error`);
+      errEl.classList.add(`hidden`);
+
+      if (text.length < 5) {
+        txtEl.classList.add(`input-error`);
+        errEl.textContent = `Escribe una nota descriptiva de al menos 5 caracteres.`;
+        errEl.classList.remove(`hidden`);
+        return;
+      }
+
+      const idx = appState.students.findIndex(function (s) { return s.id === studentId; });
+      if (idx === -1) return;
+
+      appState.students[idx].notes.unshift({
+        date: `2026-12-07`,
+        channel: chEl.value,
+        text: text
+      });
+      renderExpedienteList();
+      persistState();
+      showBanner(`Nota agregada al expediente de ${appState.students[idx].name}.`, `success`);
+    }
+
+    // VIEW 3: Asistencia y Rendimiento Académico
+    function renderAcademicTable() {
+      const container = document.getElementById(`academic-alert-table`);
+      if (!container) return;
+
+      const statusEl = document.getElementById(`filter-acad-status`);
+      const statusFilter = statusEl ? statusEl.value : `Todos`;
+
+      const atRisk = getFilteredStudents().filter(function (s) {
+        const needsWatch = s.attendance < 86 || s.average < 7.0 || s.risk !== `Estable`;
+        if (!needsWatch) return false;
+        if (statusFilter !== `Todos` && s.alertStatus !== statusFilter) return false;
+        return true;
+      });
+
+      if (atRisk.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>Sin estudiantes en alerta temprana bajo el filtro actual.</strong>
+            <p class="helper-text">Todos los estudiantes del segmento cumplen los umbrales de asistencia (>=86%) y rendimiento (>=7.0).</p>
+          </div>
+        `;
+        return;
+      }
+
+      const rows = atRisk.map(function (s) {
+        const riskTag = s.risk === `Crítico` ? `tag-red` : `tag-amber`;
+        const followTag = s.alertStatus === `En seguimiento` ? `tag-green` : `tag-gray`;
+        return `
+          <tr>
+            <td>
+              <strong>${s.name}</strong><br>
+              <span class="helper-text">${s.level} · ${s.grade}</span>
+            </td>
+            <td class="num-col">${s.attendance}%</td>
+            <td class="num-col">${s.average.toFixed(1)}</td>
+            <td><span class="tag ${riskTag}">${s.risk}</span></td>
+            <td><span class="tag ${followTag}">${s.alertStatus}</span></td>
+            <td>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleAlertFollowUp('${s.id}')">
+                ${s.alertStatus === `Pendiente` ? `Marcar seguimiento` : `Reabrir alerta`}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Estudiante</th>
+              <th class="num-col">Asistencia</th>
+              <th class="num-col">Promedio</th>
+              <th>Severidad</th>
+              <th>Seguimiento</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function toggleAlertFollowUp(id) {
+      const idx = appState.students.findIndex(function (s) { return s.id === id; });
+      if (idx === -1) return;
+      const current = appState.students[idx].alertStatus;
+      appState.students[idx].alertStatus = current === `Pendiente` ? `En seguimiento` : `Pendiente`;
+      renderAcademicTable();
+      persistState();
+      showBanner(`Seguimiento de ${appState.students[idx].name}: ${appState.students[idx].alertStatus}.`, `success`);
+    }
+
+    // VIEW 4: Comunicación e Inscripciones
+    function renderCommunicationTables() {
+      const campContainer = document.getElementById(`comm-campaigns-table`);
+      const enrContainer = document.getElementById(`enrollments-table`);
+
+      if (campContainer) {
+        const rows = appState.campaigns.map(function (c) {
+          const openTag = c.openRate >= 90 ? `tag-green` : (c.openRate >= 80 ? `tag-blue` : `tag-amber`);
+          return `
+            <tr>
+              <td><strong>${c.title}</strong></td>
+              <td>${c.channel}</td>
+              <td>${c.segment}</td>
+              <td class="num-col">${c.sent}</td>
+              <td class="num-col"><span class="tag ${openTag}">${c.openRate}%</span></td>
+              <td class="num-col">${c.date}</td>
+            </tr>
+          `;
+        }).join(``);
+
+        campContainer.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Asunto</th>
+                <th>Canal</th>
+                <th>Segmento</th>
+                <th class="num-col">Envíos</th>
+                <th class="num-col">Lectura</th>
+                <th class="num-col">Fecha</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      if (enrContainer) {
+        const isPublic = appState.schoolType === `publica`;
+        const rows = getFilteredStudents().map(function (s) {
+          const tagCls = s.reinscription === `Confirmada` ? `tag-green` : (s.reinscription === `En consulta` ? `tag-blue` : `tag-amber`);
+          return `
+            <tr>
+              <td>
+                <strong>${s.name}</strong><br>
+                <span class="helper-text">${s.guardian} · ${s.grade}</span>
+              </td>
+              <td>${isPublic ? s.publicStatus : s.privateStatus}</td>
+              <td><span class="tag ${tagCls}">${s.reinscription}</span></td>
+              <td>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="cycleReinscription('${s.id}')">Cambiar estado</button>
+              </td>
+            </tr>
+          `;
+        }).join(``);
+
+        enrContainer.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Estudiante y tutor</th>
+                <th>${isPublic ? `Cupo / Apoyo` : `Situación / Beca`}</th>
+                <th>Reinscripción</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+    }
+
+    function cycleReinscription(studentId) {
+      const idx = appState.students.findIndex(function (s) { return s.id === studentId; });
+      if (idx === -1) return;
+      const order = [`Pendiente`, `En consulta`, `Confirmada`];
+      const nextIdx = (order.indexOf(appState.students[idx].reinscription) + 1) % order.length;
+      appState.students[idx].reinscription = order[nextIdx];
+      renderKPIs();
+      renderCommunicationTables();
+      persistState();
+      showBanner(`Reinscripción de ${appState.students[idx].name}: ${order[nextIdx]}.`, `success`);
+    }
+
+    function handleSendCommunication(event) {
+      event.preventDefault();
+      const titleEl = document.getElementById(`comm-title`);
+      const chnEl = document.getElementById(`comm-channel`);
+      const segEl = document.getElementById(`comm-segment`);
+      const bodyEl = document.getElementById(`comm-body`);
+      const errEl = document.getElementById(`comm-error`);
+      if (!titleEl || !chnEl || !segEl || !bodyEl || !errEl) return;
+
+      const title = titleEl.value.trim();
+      const body = bodyEl.value.trim();
+      titleEl.classList.remove(`input-error`);
+      bodyEl.classList.remove(`input-error`);
+      errEl.classList.add(`hidden`);
+
+      if (title.length < 4 || body.length < 8) {
+        if (title.length < 4) titleEl.classList.add(`input-error`);
+        if (body.length < 8) bodyEl.classList.add(`input-error`);
+        errEl.textContent = `Completa el asunto (mín. 4 caracteres) y el mensaje para las familias (mín. 8 caracteres).`;
+        errEl.classList.remove(`hidden`);
+        return;
+      }
+
+      const estimatedRecipients = segEl.value === `Todas las familias` ? 420 : (segEl.value === `Postulantes en proceso` ? 64 : 140);
+      const estimatedOpen = chnEl.value.includes(`WhatsApp`) ? 94 : (chnEl.value.includes(`Portal`) ? 82 : 86);
+
+      appState.campaigns.unshift({
+        id: `COM-${Date.now()}`,
+        title: title,
+        channel: chnEl.value,
+        segment: segEl.value,
+        sent: estimatedRecipients,
+        openRate: estimatedOpen,
+        date: `2026-12-07`
+      });
+
+      titleEl.value = ``;
+      bodyEl.value = ``;
+      renderCommunicationTables();
+      renderCurrentCharts();
+      persistState();
+      showBanner(`Comunicado "${title}" registrado y enviado a ${estimatedRecipients} destinatarios.`, `success`);
+    }
+
+    // Charts (Carbon aesthetics: square bars, no gradients, mono ticks, computed token colors)
+    function destroyChart(key) {
+      if (chartInstances[key]) {
+        chartInstances[key].destroy();
+        delete chartInstances[key];
+      }
+    }
+
+    function buildChartOptions(yUnit) {
+      const textMuted = getCssToken(`--on-surface-variant`);
+      const gridColor = getCssToken(`--outline-variant`);
+      const zeroColor = getCssToken(`--outline`);
+      const surface = getCssToken(`--background`);
+      const ink = getCssToken(`--on-surface`);
+
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: surface,
+            titleColor: ink,
+            bodyColor: ink,
+            borderColor: gridColor,
+            borderWidth: 1,
+            cornerRadius: 0,
+            titleFont: { family: `IBM Plex Sans`, weight: `600` },
+            bodyFont: { family: `IBM Plex Mono` }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: textMuted,
+              font: { family: `IBM Plex Mono`, size: 11 }
+            }
+          },
+          y: {
+            beginAtZero: true,
+            grid: {
+              color: function (ctx) {
+                return ctx.tick && ctx.tick.value === 0 ? zeroColor : gridColor;
+              }
+            },
+            ticks: {
+              color: textMuted,
+              font: { family: `IBM Plex Mono`, size: 11 },
+              callback: function (value) {
+                return yUnit ? `${value}${yUnit}` : value;
+              }
+            }
+          }
+        }
+      };
+    }
+
+    function renderCurrentCharts() {
+      if (typeof Chart === `undefined`) return;
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const cCtx = getCssToken(`--data-context`);
+
+      if (appState.activeTab === `admision`) {
+        const funnelCanvas = document.getElementById(`chart-funnel`);
+        if (funnelCanvas) {
+          destroyChart(`funnel`);
+          const stages = getStagesForType(appState.schoolType);
+          const apps = getFilteredApplicants();
+          const counts = stages.map(function (_, i) {
+            return apps.filter(function (a) { return a.stage === i; }).length * 12;
+          });
+          const targets = [48, 36, 30, 26];
+
+          chartInstances.funnel = new Chart(funnelCanvas.getContext(`2d`), {
+            type: `bar`,
+            data: {
+              labels: stages,
+              datasets: [
+                { label: `Solicitudes`, data: counts, backgroundColor: c1, borderRadius: 0, barPercentage: 0.72 },
+                { label: `Meta`, data: targets, backgroundColor: cCtx, borderRadius: 0, barPercentage: 0.72 }
+              ]
+            },
+            options: buildChartOptions(``)
+          });
+        }
+
+        const chanCanvas = document.getElementById(`chart-channels`);
+        if (chanCanvas) {
+          destroyChart(`channels`);
+          const channels = [`Portal Web`, `WhatsApp`, `Referido Familiar`, `Ventanilla / Feria`];
+          const apps = getFilteredApplicants();
+          const chCounts = channels.map(function (ch) {
+            return apps.filter(function (a) { return a.channel === ch; }).length;
+          });
+
+          chartInstances.channels = new Chart(chanCanvas.getContext(`2d`), {
+            type: `bar`,
+            data: {
+              labels: [`Web`, `WhatsApp`, `Referido`, `Ventanilla`],
+              datasets: [
+                { label: `Postulantes`, data: chCounts, backgroundColor: c1, borderRadius: 0 }
+              ]
+            },
+            options: buildChartOptions(``)
+          });
+        }
+      }
+
+      if (appState.activeTab === `academico`) {
+        const attCanvas = document.getElementById(`chart-attendance`);
+        if (attCanvas) {
+          destroyChart(`attendance`);
+          const weeks = [`S1`, `S2`, `S3`, `S4`, `S5`, `S6`, `S7`, `S8`];
+          const baseShift = appState.cycle === `2025` ? -1.5 : 0;
+          const opts = buildChartOptions(`%`);
+          opts.scales.y.min = 75;
+          opts.scales.y.max = 100;
+
+          chartInstances.attendance = new Chart(attCanvas.getContext(`2d`), {
+            type: `line`,
+            data: {
+              labels: weeks,
+              datasets: [
+                { label: `Primaria`, data: [94, 93, 95, 92, 94, 93, 95, 94].map(function (v) { return v + baseShift; }), borderColor: c1, borderWidth: 2, tension: 0.15, pointRadius: 2 },
+                { label: `Secundaria`, data: [89, 88, 87, 86, 88, 85, 87, 86].map(function (v) { return v + baseShift; }), borderColor: c2, borderWidth: 2, tension: 0.15, pointRadius: 2 },
+                { label: `Inicial`, data: [92, 91, 90, 93, 92, 91, 93, 92].map(function (v) { return v + baseShift; }), borderColor: c3, borderWidth: 2, tension: 0.15, pointRadius: 2 },
+                { label: `Umbral 85%`, data: [85, 85, 85, 85, 85, 85, 85, 85], borderColor: cCtx, borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0 }
+              ]
+            },
+            options: opts
+          });
+        }
+
+        const grdCanvas = document.getElementById(`chart-grades`);
+        if (grdCanvas) {
+          destroyChart(`grades`);
+          const optsG = buildChartOptions(``);
+          optsG.scales.y.max = 10;
+          const levelBoost = appState.levelFilter === `Primaria` ? 0.3 : (appState.levelFilter === `Secundaria` ? -0.4 : 0);
+
+          chartInstances.grades = new Chart(grdCanvas.getContext(`2d`), {
+            type: `bar`,
+            data: {
+              labels: [`Lengua`, `Matemática`, `Ciencias`, `Sociales`, `Inglés`],
+              datasets: [{
+                label: `Promedio`,
+                data: [8.1, 7.4, 7.9, 8.3, 8.0].map(function (v) { return Number((v + levelBoost).toFixed(1)); }),
+                backgroundColor: c1,
+                borderRadius: 0
+              }]
+            },
+            options: optsG
+          });
+        }
+      }
+
+      if (appState.activeTab === `comunicacion`) {
+        const commCanvas = document.getElementById(`chart-comm`);
+        if (commCanvas) {
+          destroyChart(`comm`);
+          const channels = [`WhatsApp Institucional`, `Email Familiar`, `Portal de Familias`, `SMS / Llamada`];
+          const avgs = channels.map(function (ch) {
+            const list = appState.campaigns.filter(function (c) { return c.channel === ch; });
+            if (!list.length) return 80;
+            return Math.round(list.reduce(function (a, b) { return a + b.openRate; }, 0) / list.length);
+          });
+          const optsC = buildChartOptions(`%`);
+          optsC.scales.y.max = 100;
+
+          chartInstances.comm = new Chart(commCanvas.getContext(`2d`), {
+            type: `bar`,
+            data: {
+              labels: [`WhatsApp`, `Email`, `Portal`, `SMS/Voz`],
+              datasets: [{
+                label: `Apertura %`,
+                data: avgs,
+                backgroundColor: c1,
+                borderRadius: 0
+              }]
+            },
+            options: optsC
+          });
+        }
+      }
+    }
+
+    // Export CSV & Inline Two-Step Reset
+    function exportCurrentCsv() {
+      const headers = [`Legajo`, `Estudiante`, `Nivel`, `Grado`, `Tutor`, `Asistencia_%`, `Promedio`, `Estado_Riesgo`, `Reinscripcion`];
+      const lines = [headers.join(`,`)];
+      getFilteredStudents().forEach(function (s) {
+        const row = [
+          s.id,
+          `"${s.name}"`,
+          s.level,
+          `"${s.grade}"`,
+          `"${s.guardian}"`,
+          s.attendance,
+          s.average.toFixed(1),
+          s.risk,
+          s.reinscription
+        ];
+        lines.push(row.join(`,`));
+      });
+      const csvContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `padron_crm_educativo_${appState.schoolType}_${appState.cycle}.csv`
+        });
+        showBanner(`Archivo CSV exportado correctamente.`, `success`);
+      } else {
+        showBanner(`Exportación CSV preparada (${getFilteredStudents().length} registros).`, `success`);
+      }
+    }
+
+    function resetDemoState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar restablecimiento`;
+        showBanner(`Haz clic nuevamente en "Confirmar restablecimiento" para restaurar los datos iniciales.`, `warning`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i><span>Restablecer datos</span>`;
+      appState = createDefaultData();
+      syncGlobalInputsFromState();
+      updateContextualText();
+      renderAll();
+      switchTab(appState.activeTab);
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+      showBanner(`Datos iniciales restablecidos correctamente.`, `success`);
+    }
+
+    function syncGlobalInputsFromState() {
+      const st = document.getElementById(`select-school-type`);
+      const cy = document.getElementById(`select-cycle`);
+      const lv = document.getElementById(`select-level`);
+      if (st) st.value = appState.schoolType;
+      if (cy) cy.value = appState.cycle;
+      if (lv) lv.value = appState.levelFilter;
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderFunnelCards();
+      renderAdmisionTable();
+      renderExpedienteList();
+      renderAcademicTable();
+      renderCommunicationTables();
+      renderCurrentCharts();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Initialization with State Persistence
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && Array.isArray(saved.students) && Array.isArray(saved.applicants)) {
+            appState = Object.assign(createDefaultData(), saved);
+          }
+        } catch (err) {
+          // Use default state if unavailable
+        }
+      }
+
+      syncGlobalInputsFromState();
+      updateContextualText();
+      renderAll();
+      switchTab(appState.activeTab || `admision`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>

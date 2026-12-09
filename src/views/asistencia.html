@@ -1,0 +1,33 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+
+  <div class="card"><div class="card-body">
+    <div class="ac-toolbar" style="margin-bottom:0">
+      <div class="ac-filters">
+        <div class="ac-filter-field" style="min-width:210px">
+          <label class="form-label" for="att-group">Grupo</label>
+          <select class="form-select" id="att-group">{{#each grupos}}<option value="{{id}}"{{#if seleccionado}} selected{{/if}}>{{nombre}}</option>{{/each}}</select>
+        </div>
+        <div class="ac-filter-field" style="min-width:170px">
+          <label class="form-label" for="att-date">Fecha</label>
+          <input type="date" class="form-control" id="att-date" value="{{fecha}}" max="{{hoy}}">
+        </div>
+      </div>
+      <span class="ac-mono small text-secondary">{{resumenGrupo}}</span>
+    </div>
+  </div></div>
+
+  {{{aviso}}}
+
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl-3">{{{this}}}</div>{{/each}}
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-8">{{{tabla}}}</div>
+    <div class="col-12 col-xl-4"><div class="card h-100"><div class="card-body">
+      <div class="ac-card-head"><div><h2 class="ac-panel-title">Asistencia de la semana</h2><p class="ac-helper">Porcentaje por día en este grupo.</p></div></div>
+      {{{semana}}}
+    </div></div></div>
+  </div>
+</div>

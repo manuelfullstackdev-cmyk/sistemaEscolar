@@ -1,0 +1,12 @@
+<div class="ac-card-head">
+  <div><h2 class="ac-panel-title">Solicitud de alta</h2><p class="ac-helper">Todos los campos marcados con * son obligatorios.</p></div>
+</div>
+<form id="alta-form" novalidate>
+  {{{campos}}}
+  <div class="alert alert-danger ac-alert ac-alert--error d-none mt-3" id="alta-error" role="alert"></div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <button type="submit" class="btn btn-primary">{{{iconoEscuela}}}<span>Enviar solicitud de alta</span></button>
+    {{#if publico}}<a class="btn btn-ghost" href="#/central">Ya tengo cuenta</a>{{/if}}
+  </div>
+  <p class="form-text mt-2">La solicitud queda en estatus <strong>Pendiente</strong> hasta que el operador de la plataforma valide la documentación.</p>
+</form>

@@ -1,0 +1,18 @@
+{{#if hayFilas}}
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle ac-table">
+    <thead><tr><th scope="col">Asunto</th><th scope="col">Canal</th><th scope="col">Enviados</th><th scope="col">Apertura</th><th scope="col"></th></tr></thead>
+    <tbody>{{#each filas}}
+      <tr data-comm="{{id}}">
+        <td><span class="ac-cell-main">{{titulo}}</span><span class="ac-cell-sub">{{segmento}} · {{fecha}}</span></td>
+        <td>{{{badgeCanal}}}</td>
+        <td><span class="ac-mono">{{enviados}}</span></td>
+        <td><div><span class="ac-mono small">{{apertura}}%</span><div class="progress ac-meter" style="height:5px;width:74px"><div class="progress-bar{{#if tono}} {{tono}}{{/if}}" style="width:{{apertura}}%"></div></div></div></td>
+        <td>{{{iconoFlecha}}}</td>
+      </tr>{{/each}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+{{{vacio}}}
+{{/if}}

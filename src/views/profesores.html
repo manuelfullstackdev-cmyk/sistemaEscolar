@@ -1,0 +1,19 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl-3">{{{this}}}</div>
+    {{/each}}
+  </div>
+
+  <div class="ac-toolbar">
+    <div class="ac-filters">
+      <div class="ac-search">{{{iconoBuscar}}}<input type="search" class="form-control" id="pro-q" placeholder="Buscar por nombre, correo o especialidad…" value="{{q}}" aria-label="Buscar profesor"></div>
+      <div class="ac-filter-field">
+        <label class="form-label" for="pro-estatus">Estatus</label>
+        <select class="form-select" id="pro-estatus">{{#each estatuses}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{valor}}</option>{{/each}}</select>
+      </div>
+    </div>
+  </div>
+
+  <div id="pro-table"></div>
+</div>

@@ -1,0 +1,31 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+
+  <div class="ac-toolbar">
+    <div class="ac-filters">
+      <div class="ac-search">{{{iconoBuscar}}}<input type="search" class="form-control" id="al-q" placeholder="Nombre, matrícula o tutor…" value="{{q}}" aria-label="Buscar alumno"></div>
+      <div class="ac-filter-field">
+        <label class="form-label" for="al-nivel">Nivel</label>
+        <select class="form-select" id="al-nivel">
+          <option value="Todos"{{#if nivelTodos}} selected{{/if}}>Todos los niveles</option>
+          {{#each niveles}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{valor}}</option>{{/each}}
+        </select>
+      </div>
+      <div class="ac-filter-field">
+        <label class="form-label" for="al-grupo">Grupo</label>
+        <select class="form-select" id="al-grupo">
+          <option value="Todos"{{#if grupoTodos}} selected{{/if}}>Todos los grupos</option>
+          {{#each grupos}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{etiqueta}}</option>{{/each}}
+        </select>
+      </div>
+      <div class="ac-filter-field">
+        <label class="form-label" for="al-estatus">Estatus</label>
+        <select class="form-select" id="al-estatus">
+          {{#each estatuses}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{valor}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="al-table"></div>
+</div>

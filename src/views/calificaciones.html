@@ -1,0 +1,43 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+
+  <div class="card"><div class="card-body">
+    <div class="ac-toolbar" style="margin-bottom:0">
+      <div class="ac-filters">
+        <div class="ac-filter-field" style="min-width:200px">
+          <label class="form-label" for="cal-group">Grupo</label>
+          <select class="form-select" id="cal-group">{{#each grupos}}<option value="{{id}}"{{#if seleccionado}} selected{{/if}}>{{nombre}}</option>{{/each}}</select>
+        </div>
+        <div class="ac-filter-field" style="min-width:200px">
+          <label class="form-label" for="cal-subject">Materia</label>
+          <select class="form-select" id="cal-subject">{{#if hayMaterias}}{{#each materias}}<option value="{{id}}"{{#if seleccionado}} selected{{/if}}>{{nombre}}</option>{{/each}}{{else}}<option value="">Sin materias</option>{{/if}}</select>
+        </div>
+        <div class="ac-filter-field" style="min-width:150px">
+          <label class="form-label" for="cal-period">Periodo</label>
+          <select class="form-select" id="cal-period">{{#each periodos}}<option value="{{valor}}"{{#if seleccionado}} selected{{/if}}>{{etiqueta}}</option>{{/each}}</select>
+        </div>
+      </div>
+      <span class="ac-mono small text-secondary">{{resumenMateria}}</span>
+    </div>
+  </div></div>
+
+  {{{aviso}}}
+
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl-3">{{{this}}}</div>{{/each}}
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-8">{{{tabla}}}</div>
+    <div class="col-12 col-xl-4"><div class="d-flex flex-column gap-3">
+      <div class="card"><div class="card-body">
+        <div class="ac-card-head"><div><h2 class="ac-panel-title">Distribución</h2><p class="ac-helper">Alumnos por rango.</p></div></div>
+        {{{barras}}}
+      </div></div>
+      <div class="card"><div class="card-body">
+        <h2 class="ac-panel-title mb-2">Criterio de aprobación</h2>
+        <p class="ac-helper">La calificación mínima aprobatoria es <strong>6.0</strong>. Se guarda con un decimal y se refleja en el expediente y en las alertas tempranas.</p>
+      </div></div>
+    </div></div>
+  </div>
+</div>

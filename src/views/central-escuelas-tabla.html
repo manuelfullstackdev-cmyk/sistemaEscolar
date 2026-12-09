@@ -1,0 +1,15 @@
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle ac-table">
+    <thead><tr><th scope="col">Escuela</th><th scope="col">Modalidad</th><th scope="col">Alumnos</th><th scope="col">Estatus</th><th scope="col">Plan</th><th scope="col"></th></tr></thead>
+    <tbody>{{#each filas}}
+      <tr data-school="{{id}}">
+        <td><span class="ac-cell-main">{{nombre}}</span><span class="ac-cell-sub ac-mono">{{cct}}</span></td>
+        <td>{{{badgeModalidad}}}<span class="ac-cell-sub">{{niveles}}</span></td>
+        <td><span class="ac-mono">{{activos}}</span><span class="ac-cell-sub">{{ocupacion}}% de {{capacidad}}</span></td>
+        <td>{{{estatusBadge}}}</td>
+        <td>{{{badgePlan}}}</td>
+        <td><a class="btn btn-outline-primary btn-sm" href="#/escuela/{{id}}/resumen">Abrir {{{iconoFlecha}}}</a></td>
+      </tr>{{/each}}
+    </tbody>
+  </table>
+</div>

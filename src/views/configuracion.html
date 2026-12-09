@@ -1,0 +1,36 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+  <div class="row g-3">
+    <div class="col-12 col-xl-8"><div class="card"><div class="card-body">
+      <div class="ac-card-head"><div><h2 class="ac-panel-title">Datos institucionales</h2><p class="ac-helper">La CCT no se puede modificar por seguridad.</p></div></div>
+      <form id="cfg-form" novalidate>
+        {{{campos}}}
+        <div class="alert alert-danger ac-alert ac-alert--error d-none mt-3" id="cfg-error" role="alert"></div>
+        <div class="d-flex gap-2 mt-3">{{{accionGuardar}}}</div>
+      </form>
+    </div></div></div>
+    <div class="col-12 col-xl-4">
+      <div class="d-flex flex-column gap-3">
+        <div class="card"><div class="card-body">
+          <div class="ac-card-head"><div><h2 class="ac-panel-title">Plan y licencias</h2></div></div>
+          <div class="d-flex justify-content-between align-items-center"><span class="ac-eyebrow">Plan actual</span>{{{badgePlan}}}</div>
+          <div class="mt-3">
+            <div class="d-flex justify-content-between mb-1"><span class="ac-helper">Alumnos activos</span><span class="ac-mono small">{{activos}} / {{limite}}</span></div>
+            <div class="progress ac-meter w-100" style="height:6px"><div class="progress-bar{{#if tonoUso}} {{tonoUso}}{{/if}}" style="width:{{uso}}%"></div></div>
+          </div>
+          <dl class="ac-dl mt-3" style="grid-template-columns:1fr">
+            <div><dt>Estatus de la cuenta</dt><dd>{{{estatusBadge}}}</dd></div>
+            <div><dt>Alta en la plataforma</dt><dd>{{creadaEn}}</dd></div>
+            <div><dt>Ciclo operativo</dt><dd class="ac-mono">{{ciclo}}</dd></div>
+            <div><dt>Alumnos en el plan</dt><dd>{{activos}} de {{limite}} licencias</dd></div>
+          </dl>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <div class="ac-card-head"><div><h2 class="ac-panel-title">Zona sensible</h2></div></div>
+          <p class="ac-helper">{{textoSensible}}</p>
+          {{{botonSensible}}}
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>

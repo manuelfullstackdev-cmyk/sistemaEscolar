@@ -1,0 +1,46 @@
+<div class="ac-card-head">
+  <div>
+    <h3 class="ac-panel-title">Calificaciones del ciclo {{ciclo}}</h3>
+    <p class="ac-helper">Periodo 1 y 2 por materia.</p>
+  </div>
+  {{#if puedeCapturar}}<a class="btn btn-ghost btn-sm" href="{{urlCapturar}}">Capturar {{{iconoFlecha}}}</a>{{/if}}
+</div>
+
+{{#if hayMaterias}}
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle ac-table">
+    <thead><tr><th scope="col">Materia</th><th scope="col">Docente</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">Media</th></tr></thead>
+    <tbody>{{#each filas}}
+      <tr>
+        <td><span class="ac-cell-main">{{materia.nombre}}</span><span class="ac-cell-sub ac-mono">{{materia.clave}}</span></td>
+        <td>{{docente}}</td>
+        <td><span class="ac-mono">{{p1 | decimal}}</span></td>
+        <td><span class="ac-mono">{{p2 | decimal}}</span></td>
+        <td><span class="ac-mono">{{media | decimal}}</span></td>
+      </tr>{{/each}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+{{{vacio}}}
+{{/if}}
+
+<div class="row g-2 mt-3">
+  <div class="col-6">
+    <p class="ac-info-title">{{{iconoAsistencia}}} Asistencia</p>
+    <dl class="ac-dl" style="grid-template-columns:1fr 1fr">
+      <div><dt>Presente</dt><dd>{{conteo.Presente}}</dd></div>
+      <div><dt>Retardo</dt><dd>{{conteo.Retardo}}</dd></div>
+      <div><dt>Ausente</dt><dd>{{conteo.Ausente}}</dd></div>
+      <div><dt>Justificado</dt><dd>{{conteo.Justificado}}</dd></div>
+    </dl>
+  </div>
+  <div class="col-6">
+    <p class="ac-info-title">{{{iconoReloj}}} Últimos registros</p>
+    {{#if hayAsistencia}}
+    <div class="ac-feed">{{#each ultimos}}<div class="ac-feed-item"><span class="ac-feed-icon">{{{iconoCalendario}}}</span><div><p class="ac-feed-text">{{fecha | date}} · {{estado}}</p></div></div>{{/each}}</div>
+    {{else}}
+    <p class="ac-helper">Sin registros de asistencia.</p>
+    {{/if}}
+  </div>
+</div>

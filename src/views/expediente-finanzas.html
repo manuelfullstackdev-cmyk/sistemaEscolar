@@ -1,0 +1,52 @@
+{{#if esPublica}}
+{{#if hayInscripcion}}
+<div class="ac-info">
+  <p class="ac-info-title">{{{iconoFile}}} Inscripción del ciclo</p>
+  <dl class="ac-dl">
+    <div><dt>Tipo</dt><dd>{{inscripcion.tipo}}</dd></div>
+    <div><dt>Estatus</dt><dd>{{{inscripcionBadge}}}</dd></div>
+    <div><dt>Fecha</dt><dd>{{inscripcion.fecha | date}}</dd></div>
+  </dl>
+</div>
+{{/if}}
+{{{vacioPublica}}}
+{{else}}
+<div class="ac-info">
+  <p class="ac-info-title">{{{iconoFile}}} Inscripción del ciclo {{ciclo}}</p>
+  {{#if hayInscripcion}}
+  <dl class="ac-dl">
+    <div><dt>Tipo</dt><dd>{{inscripcion.tipo}}</dd></div>
+    <div><dt>Estatus</dt><dd>{{{inscripcionBadge}}}</dd></div>
+    <div><dt>Fecha</dt><dd>{{inscripcion.fecha | date}}</dd></div>
+    <div><dt>Monto</dt><dd>{{inscripcion.monto | money}}</dd></div>
+  </dl>
+  {{else}}
+  <p class="ac-helper">Sin inscripción registrada para este ciclo.</p>
+  {{/if}}
+</div>
+
+<div class="d-flex justify-content-between align-items-end mt-3 mb-1">
+  <div>
+    <p class="ac-info-title mb-0">Colegiaturas</p>
+    <p class="ac-helper">Adeudo actual: <strong>{{adeudo | money}}</strong></p>
+  </div>
+</div>
+
+{{#if hayPagos}}
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle ac-table">
+    <thead><tr><th scope="col">Concepto</th><th scope="col">Monto</th><th scope="col">Estatus</th><th scope="col"></th></tr></thead>
+    <tbody>{{#each pagos}}
+      <tr>
+        <td><span class="ac-cell-main" style="font-weight:400">{{concepto}}</span><span class="ac-cell-sub">Vence {{vencimiento | date}}</span></td>
+        <td><span class="ac-mono">{{monto | money}}</span></td>
+        <td>{{{estatus | badge}}}</td>
+        <td>{{#if pagado}}<span class="text-secondary ac-mono small">{{fechaPago | date}}</span>{{else}}<button type="button" class="btn btn-outline-primary btn-sm" data-pay="{{id}}">Registrar pago</button>{{/if}}</td>
+      </tr>{{/each}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+{{{vacio}}}
+{{/if}}
+{{/if}}

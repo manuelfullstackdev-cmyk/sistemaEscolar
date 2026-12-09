@@ -1,0 +1,36 @@
+<div class="ac-stack">
+  {{{cabecera}}}
+  <div class="row g-3">
+    {{#each kpis}}<div class="col-12 col-sm-6 col-xl-3">{{{this}}}</div>
+    {{/each}}
+  </div>
+
+  {{#if hayGrupos}}
+  <div class="row g-3">{{#each grupos}}
+    <div class="col-12 col-lg-6 col-xxl-4">
+      <div class="card h-100"><div class="card-body d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div><span class="ac-eyebrow">{{nivel}} · {{turno}}</span><h2 class="ac-panel-title mt-1">{{nombre}}</h2></div>
+          {{{acciones}}}
+        </div>
+        <dl class="ac-dl mt-2 mb-2" style="grid-template-columns:1fr 1fr">
+          <div><dt>Titular</dt><dd>{{titular}}</dd></div>
+          <div><dt>Aula</dt><dd class="ac-mono">{{aula}}</dd></div>
+          <div><dt>Alumnos</dt><dd>{{alumnos}} de {{capacidad}}</dd></div>
+          <div><dt>Ciclo</dt><dd class="ac-mono">{{ciclo}}</dd></div>
+        </dl>
+        <div class="mt-auto">
+          <div class="d-flex justify-content-between mb-1"><span class="ac-helper">Ocupación</span><span class="ac-mono small">{{ocupacion}}%</span></div>
+          <div class="progress ac-meter w-100" style="height:6px"><div class="progress-bar{{#if tono}} {{tono}}{{/if}}" style="width:{{ancho}}%"></div></div>
+          <div class="d-flex gap-2 mt-2">
+            <a class="btn btn-outline-primary btn-sm" href="#/escuela/{{escuelaId}}/alumnos" data-group-link="{{id}}">Ver alumnos</a>
+            <a class="btn btn-ghost btn-sm" href="#/escuela/{{escuelaId}}/calificaciones" data-group-grades="{{id}}">Calificaciones</a>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  {{/each}}</div>
+  {{else}}
+  {{{vacio}}}
+  {{/if}}
+</div>
