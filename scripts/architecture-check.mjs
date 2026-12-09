@@ -90,6 +90,17 @@ for (const doc of docFiles) {
   });
 }
 
+/* 4b. Archivos comunitarios que GitHub usa para las pestañas Security y Accessibility */
+const hasFile = (routes) => routes.some((r) => fs.existsSync(path.join(ROOT, r)));
+const securityPolicy = hasFile(['SECURITY.md', '.github/SECURITY.md']);
+const accessibility = hasFile(['ACCESSIBILITY.md', '.github/ACCESSIBILITY.md', 'docs/ACCESSIBILITY.md', 'docs/accessibility.md']);
+const readmePath = path.join(ROOT, 'README.md');
+const readmeText = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '';
+if (!securityPolicy) fail('community-docs', 'SECURITY.md', 'falta la política de seguridad (GitHub no mostrará la pestaña Security policy)');
+if (!accessibility) fail('community-docs', 'docs/accessibility.md', 'falta el documento de accesibilidad (GitHub no mostrará la pestaña Accessibility)');
+if (securityPolicy && !/SECURITY\.md/.test(readmeText)) fail('community-docs', 'README.md', 'no enlaza SECURITY.md');
+if (accessibility && !/accessibility\.md/i.test(readmeText)) fail('community-docs', 'README.md', 'no enlaza el documento de accesibilidad');
+
 /* 5. Versión sincronizada: package.json == APP_VERSION == CHANGELOG ------- */
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const types = fs.readFileSync(path.join(TS_DIR, 'types.ts'), 'utf8');
@@ -105,12 +116,13 @@ const byCheck = findings.reduce((acc, f) => {
   return acc;
 }, {});
 
-const checks = ['no-html-concat', 'templates', 'rbac', 'docs-paths', 'version'];
+const checks = ['no-html-concat', 'templates', 'rbac', 'docs-paths', 'community-docs', 'version'];
 const labels = {
   'no-html-concat': 'Sin concatenación de HTML',
   templates: 'Plantillas referenciadas y sin huérfanas',
   rbac: 'Roles por constante (RBAC)',
   'docs-paths': 'Rutas de la documentación existen',
+  'community-docs': 'Archivos comunitarios (SECURITY / ACCESSIBILITY)',
   version: 'Versión sincronizada'
 };
 

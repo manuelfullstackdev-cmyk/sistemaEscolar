@@ -2,6 +2,20 @@
 
 Todas las versiones relevantes de Aula Control.
 
+## [1.13.0] — 2026-12-09
+
+### Añadido
+
+- `SECURITY.md`: alcance, reporte privado por Security Advisories, prácticas
+  incluidas, riesgos conocidos y versiones soportadas. Con este archivo GitHub
+  muestra la pestaña **Security policy**.
+- `docs/accessibility.md`: objetivo WCAG 2.2 AA, lo implementado, atajos de
+  teclado, contraste medido y limitaciones. Con este archivo GitHub muestra la
+  pestaña **Accessibility**.
+- La auditoría (`npm run arch`) valida que ambos existan y que el README los
+  enlace (`community-docs`), para que no dependan de un ajuste manual en GitHub.
+- Enlaces a los dos documentos en el README y en AGENTS.
+
 ## [1.12.2] — 2026-12-09
 
 ### Corregido

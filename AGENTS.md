@@ -133,6 +133,8 @@ Al agregar una vista:
 - `docs/api-contract.md`: contrato REST futuro.
 - `docs/contract.d.ts`: tipos del contrato.
 - `docs/components.md`: catálogo de UI.
+- `docs/accessibility.md`: accesibilidad, contraste medido y limitaciones.
+- `SECURITY.md`: alcance de seguridad, reporte y riesgos conocidos.
 - `docs/customization.md`: tema y datos.
 - `docs/integration.md`: conectar backend.
 - `docs/recipes.md`: recetas de extensión.

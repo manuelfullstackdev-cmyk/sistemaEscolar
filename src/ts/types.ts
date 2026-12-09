@@ -7,7 +7,7 @@
 
 namespace AC {
   export const APP_NAME = 'Aula Control';
-  export const APP_VERSION = '1.12.2'; // Debe coincidir con package.json (lo valida npm run arch).
+  export const APP_VERSION = '1.13.0'; // Debe coincidir con package.json (lo valida npm run arch).
 
   export type Rol = UserRole;
   export type Nivel = 'Preescolar' | 'Primaria' | 'Secundaria' | 'Bachillerato';

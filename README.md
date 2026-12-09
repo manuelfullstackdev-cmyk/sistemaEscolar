@@ -211,6 +211,12 @@ No hay autenticación real: el cambio de rol es una simulación de producto para
 
 Enlace “Saltar al contenido”, un solo `h1` por vista, landmarks, etiquetas asociadas, validación nativa (`required`, `pattern`, `type=email`), `aria-live` en toasts, foco visible, cierre con `Escape`, trampa de foco básica en modales de Bootstrap y textos alternativos en iconos decorativos (`aria-hidden`).
 
+Detalle, contraste medido, atajos de teclado y limitaciones en [`docs/accessibility.md`](docs/accessibility.md).
+
+## Seguridad
+
+Prototipo estático sin backend ni autenticación real: los datos demo viven en `localStorage` y los permisos son una simulación. El reporte de vulnerabilidades va por **Security → Report a vulnerability** del repositorio; alcance, riesgos conocidos y prácticas incluidas en [`SECURITY.md`](SECURITY.md).
+
 ## Licencia
 
 Código MIT (ver `LICENSE`). Bootstrap 5.3.3 es MIT y las tipografías IBM Plex son SIL OFL 1.1; ver `THIRD-PARTY-NOTICES.md`.
