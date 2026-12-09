@@ -4,6 +4,8 @@ Sistema de **control escolar K-12 multi-escuela** construido con **Bootstrap 5.3
 
 Prototipo funcional **sin servidor**: el estado vive en `localStorage`, los datos son ficticios y el contrato de API está documentado para conectar un backend real.
 
+**Demo en vivo:** [manuelfullstackdev-cmyk.github.io/sistemaEscolar](https://manuelfullstackdev-cmyk.github.io/sistemaEscolar/) · **Repositorio:** [manuelfullstackdev-cmyk/sistemaEscolar](https://github.com/manuelfullstackdev-cmyk/sistemaEscolar)
+
 ![Centro de control](shots/01-central-1440.png)
 
 ## Qué incluye
@@ -49,6 +51,8 @@ Las capturas se regeneran con `node scripts/smoke.mjs` (requiere Chrome y `puppe
 - **localStorage** como persistencia (`aula-control.v2`), con fallback en memoria si el navegador bloquea el almacenamiento.
 
 ## Ejecutar
+
+La versión publicada vive en **[manuelfullstackdev-cmyk.github.io/sistemaEscolar](https://manuelfullstackdev-cmyk.github.io/sistemaEscolar/)** (GitHub Pages, sin Jekyll). Para correrlo en local:
 
 ```bash
 # 1. Abrir directamente
