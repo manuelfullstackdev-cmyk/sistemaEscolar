@@ -74,6 +74,31 @@ npm run verify       # typecheck + build + test
 
 El JavaScript compilado ya está incluido en `assets/js/`, por lo que la app funciona sin `npm install`.
 
+## Publicación en GitHub Pages
+
+El sitio es estático y no necesita backend: GitHub Pages sirve la **raíz de `main`** tal cual, con `assets/js/` ya compilado en el repositorio.
+
+| Dato | Valor |
+| --- | --- |
+| URL | <https://manuelfullstackdev-cmyk.github.io/sistemaEscolar/> |
+| Repositorio | `manuelfullstackdev-cmyk/sistemaEscolar` |
+| Origen en Pages | rama `main`, carpeta `/` (raíz) |
+| Build en Pages | ninguno: `assets/js/` se commitea |
+
+Para publicar un cambio:
+
+```bash
+npm run build     # plantillas + tsc → assets/js/
+git add -A && git commit -m "..." && git push origin main
+```
+
+- Las rutas son hash (`#/central`, `#/escuela/:id/alumnos`), así que **no hacen falta reescrituras ni SPA fallback**.
+- `.nojekyll` desactiva Jekyll (sin él, GitHub intentaba interpretar los ejemplos `{{campo}}` de AGENTS.md).
+- `404.html` cubre las rutas escritas sin `#`; es autocontenida y enlaza de vuelta al centro de control.
+- `robots.txt` y `sitemap.xml` declaran la única URL indexable.
+- La tarjeta social `assets/og-cover.png` (1200×630, ~49 KB) se declara en `og:image` junto con `canonical`, `og:url`, `og:image:alt` y `twitter:card`.
+- Si prefieres que Pages compile en cada push, cambia el origen a **GitHub Actions** y añade un workflow `deploy-pages`; hoy no es necesario porque el JS compilado se commitea.
+
 ## Rutas
 
 | Hash | Pantalla |

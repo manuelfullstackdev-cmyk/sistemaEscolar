@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f62fe">
+<title>Página no encontrada — Aula Control</title>
+<link rel="icon" href="https://manuelfullstackdev-cmyk.github.io/sistemaEscolar/assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #161616;
+    --muted: #525252;
+    --blue: #0f62fe;
+    --blue-dark: #0043ce;
+    --blue-soft: #edf4ff;
+    --rule: #e0e0e0;
+    --surface: #f4f4f4;
+    --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  main {
+    width: min(42rem, 100%);
+    padding: clamp(2rem, 8vw, 5rem) 1.5rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: var(--blue);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .brand-name { font-weight: 600; }
+  .brand-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .code {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  h1 {
+    margin: 0.5rem 0 1rem;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    line-height: 1.15;
+  }
+  p {
+    margin: 0 0 1.5rem;
+    max-width: 48ch;
+    color: var(--muted);
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.875em;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 0.1em 0.35em;
+  }
+  a.button {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border-radius: 4px;
+    background: var(--blue);
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a.button:hover { background: var(--blue-dark); }
+  a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .hint {
+    margin-top: 1.5rem;
+    padding: 0.85rem 1rem;
+    background: var(--blue-soft);
+    border-left: 3px solid var(--blue);
+    font-size: 0.9375rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">AC</span>
+    <span>
+      <span class="brand-name">Aula Control</span>
+      <span class="brand-sub">Control escolar K-12</span>
+    </span>
+  </div>
+
+  <p class="code">Error 404</p>
+  <h1>Esta página no existe</h1>
+  <p>
+    La consola usa rutas con hash (<code>#/central</code>, <code>#/escuela/&lt;id&gt;/alumnos</code>),
+    así que un enlace antiguo o escrito sin <code>#</code> no encuentra ninguna vista.
+  </p>
+  <p><a class="button" href="https://manuelfullstackdev-cmyk.github.io/sistemaEscolar/">Volver al centro de control</a></p>
+  <p class="hint">Si llegaste desde un marcador, vuelve a guardarlo desde la barra lateral para conservar la ruta.</p>
+</main>
+</body>
+</html>

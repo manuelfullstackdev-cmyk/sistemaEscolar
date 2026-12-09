@@ -2,6 +2,18 @@
 
 Todas las versiones relevantes de Aula Control.
 
+## [1.14.0] — 2026-12-09
+
+### Añadido
+
+- Sección **Publicación en GitHub Pages** en el README: URL, repositorio, origen
+  (`main` / raíz), flujo `npm run build` + push y notas de rutas hash.
+- `404.html` autocontenida (marca, `noindex`, enlace absoluto de recuperación y
+  `prefers-reduced-motion`) para las rutas escritas sin `#`.
+- `robots.txt` y `sitemap.xml` con la URL publicada.
+- Metadatos sociales en `index.html` (`canonical`, Open Graph, `twitter:card`) y
+  tarjeta `assets/og-cover.png` de 1200×630.
+
 ## [1.13.0] — 2026-12-09
 
 ### Añadido

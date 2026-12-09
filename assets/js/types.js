@@ -8,5 +8,5 @@
 var AC;
 (function (AC) {
     AC.APP_NAME = 'Aula Control';
-    AC.APP_VERSION = '1.12.1'; // Debe coincidir con package.json (lo valida npm run arch).
+    AC.APP_VERSION = '1.14.0'; // Debe coincidir con package.json (lo valida npm run arch).
 })(AC || (AC = {}));
